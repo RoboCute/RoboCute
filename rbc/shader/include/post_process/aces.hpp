@@ -187,21 +187,21 @@ float3 ACES_AP0_to_rec2020(float3 x) {
 // This transform follows the foraces_mulas from section 4.4 in S-2014-003
 //
 float ACES_to_ACEScc(float x) {
-	if (x <= 0.0)
-		return -0.35828683;// = (log2(exp2(-15.0) * 0.5) + 9.72) / 17.52
-	else if (x < exp2(-15.0))
-		return (log2(exp2(-16.0) + x * 0.5) + 9.72) / 17.52;
+	if (x <= 0.0f)
+		return -0.35828683f;// = (log2(exp2(-15.0) * 0.5) + 9.72) / 17.52
+	else if (x < exp2(-15.0f))
+		return (log2(exp2(-16.0f) + x * 0.5f) + 9.72f) / 17.52f;
 	else// (x >= exp2(-15.0))
-		return (log2(x) + 9.72) / 17.52;
+		return (log2(x) + 9.72f) / 17.52f;
 }
 
 float3 ACES_to_ACEScc(float3 x) {
-	x = clamp(x, 0.0, float_MAX);
+	x = clamp(x, 0.0f, float_MAX);
 
 	// x is clamped to [0, float_MAX], skip the <= 0 check
-	return float3((x.x < 0.00003051757) ? (log2(0.00001525878 + x.x * 0.5) + 9.72) / 17.52 : (log2(x.x) + 9.72) / 17.52,
-				  (x.y < 0.00003051757) ? (log2(0.00001525878 + x.y * 0.5) + 9.72) / 17.52 : (log2(x.y) + 9.72) / 17.52,
-				  (x.z < 0.00003051757) ? (log2(0.00001525878 + x.z * 0.5) + 9.72) / 17.52 : (log2(x.z) + 9.72) / 17.52);
+	return float3((x.x < 0.00003051757f) ? (log2(0.00001525878f + x.x * 0.5f) + 9.72f) / 17.52f : (log2(x.x) + 9.72f) / 17.52f,
+				  (x.y < 0.00003051757f) ? (log2(0.00001525878f + x.y * 0.5f) + 9.72f) / 17.52f : (log2(x.y) + 9.72f) / 17.52f,
+				  (x.z < 0.00003051757f) ? (log2(0.00001525878f + x.z * 0.5f) + 9.72f) / 17.52f : (log2(x.z) + 9.72f) / 17.52f);
 
 	/*
     return float3(
@@ -222,10 +222,10 @@ float3 ACES_to_ACEScc(float3 x) {
 //
 float ACEScc_to_ACES(float x) {
 	// TODO: Optimize me
-	if (x < -0.3013698630)// (9.72 - 15) / 17.52
-		return (exp2(x * 17.52 - 9.72) - exp2(-16.0)) * 2.0;
-	else if (x < (log2(float_MAX) + 9.72) / 17.52)
-		return exp2(x * 17.52 - 9.72);
+	if (x < -0.3013698630f)// (9.72 - 15) / 17.52
+		return (exp2(x * 17.52f - 9.72f) - exp2(-16.0f)) * 2.0f;
+	else if (x < (log2(float_MAX) + 9.72f) / 17.52f)
+		return exp2(x * 17.52f - 9.72f);
 	else// (x >= (log2(float_MAX) + 9.72) / 17.52)
 		return float_MAX;
 }

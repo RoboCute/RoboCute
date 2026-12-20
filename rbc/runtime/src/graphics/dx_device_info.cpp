@@ -94,6 +94,24 @@ inline int compute_intersection_area(int ax1, int ay1, int ax2, int ay2, int bx1
 }// namespace dx_detail
 using Microsoft::WRL::ComPtr;
 
+#ifdef LUISA_ENABLE_XIR
+void DXDeviceInfo::ReadbackDX12Device(
+    ID3D12Device *device,
+    IDXGIAdapter1 *adapter,
+    IDXGIFactory2 *factory,
+    DirectXFuncTable const *funcTable,
+    luisa::BinaryIO const *shaderIo,
+    ID3D12DescriptorHeap *shaderDescriptor,
+    ID3D12DescriptorHeap *samplerDescriptor) noexcept {
+    this->device = device;
+    this->adapter = adapter;
+    this->factory = factory;
+    this->funcTable = funcTable;
+    this->shaderIo = shaderIo;
+    this->shaderDescriptor = shaderDescriptor;
+    this->samplerDescriptor = samplerDescriptor;
+}
+#else
 void DXDeviceInfo::ReadbackDX12Device(
     ID3D12Device *device,
     IDXGIAdapter1 *adapter,
@@ -116,6 +134,7 @@ void DXDeviceInfo::ReadbackDX12Device(
     this->shaderDescriptor = shaderDescriptor;
     this->samplerDescriptor = samplerDescriptor;
 }
+#endif
 
 DXGI_OUTPUT_DESC1 DXDeviceInfo::GetOutput(HWND window_handle) {
     /////// Get window bound

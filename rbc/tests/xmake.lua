@@ -81,18 +81,6 @@ add_rbc_ut("ut_skeleton", {
     "test_skeleton/*.cpp"
 }, {"rbc_runtime", "rbc_importer_plugin", "stb-image", "argparse"})
 
--- sqlite tests (SqliteCpp implementation currently unavailable, so excluded from build)
--- add_rbc_ut("ut_sql", {
---     "test_sql/*.cpp"
--- }, {"rbc_core"})
-
--- URDF tests
-if has_config('rbc_urdf') then
-    add_rbc_ut("ut_urdf", {
-        "test_urdf/*.cpp"
-    }, {"urdfdom_model"})
-end
-
 -- animation sample (converted to ut placeholder)
 add_rbc_ut("ut_sample_anim", {
     "sample_anim/*.cpp"

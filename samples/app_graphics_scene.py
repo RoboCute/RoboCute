@@ -380,7 +380,7 @@ def main():
         "-b",
         "--backend",
         type=str,
-        default="dx",
+        default="vk",
         help="graphics backend api type, dx/vk",
     )
     parser.add_argument(

@@ -2,6 +2,16 @@
 #include "Utils/AttributeHelper.hpp"
 #include <luisa/ast/external_function.h>
 #include <luisa/clangcxx/build_arguments.h>
+#include <luisa/core/magic_enum.h>
+
+namespace magic_enum::customize {
+template<>
+struct enum_range<clang::BuiltinType::Kind> {
+    static constexpr int min = 0;
+    static constexpr int max = static_cast<int>(clang::BuiltinType::LastKind);
+};
+}// namespace magic_enum::customize
+
 namespace luisa::clangcxx {
 template<typename... Args>
 [[noreturn]] LUISA_FORCE_INLINE void clangcxx_log_error(Args &&...args) noexcept {

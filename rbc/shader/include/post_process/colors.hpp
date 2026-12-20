@@ -37,7 +37,7 @@ static float LogCToLinear_Precise(float x) {
 	auto LogC = get_LogC();
 	float o;
 	if (x > LogC.e * LogC.cut + LogC.f)
-		o = (pow(10.0, (x - LogC.d) / LogC.c) - LogC.b) / LogC.a;
+		o = (pow(10.0f, (x - LogC.d) / LogC.c) - LogC.b) / LogC.a;
 	else
 		o = (x - LogC.f) / LogC.e;
 	return o;

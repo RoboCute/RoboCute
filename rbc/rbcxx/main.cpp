@@ -932,6 +932,14 @@ int main(int argc, char *argv[]) {
     }
     std::set_terminate([]() { rbcxx_crash_diagnostics("std::terminate"); });
     std::signal(SIGABRT, +[](int) { rbcxx_crash_diagnostics("SIGABRT"); });
+    SetUnhandledExceptionFilter([](EXCEPTION_POINTERS *ep) -> LONG {
+        char buf[128];
+        snprintf(buf, sizeof(buf), "SEH 0x%08lx at %p",
+                 ep ? ep->ExceptionRecord->ExceptionCode : 0ul,
+                 ep ? ep->ExceptionRecord->ExceptionAddress : nullptr);
+        rbcxx_crash_diagnostics(buf);
+        return EXCEPTION_EXECUTE_HANDLER;
+    });
     try {
         return main_impl(argc, argv);
     } catch (std::exception const &e) {

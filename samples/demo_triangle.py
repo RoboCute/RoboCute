@@ -20,7 +20,7 @@ import robocute.rbc_ext.luisa as lc
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-b", "--backend", type=str, default="dx", help="graphics backend api type, dx/vk"
+        "-b", "--backend", type=str, default="vk", help="graphics backend api type, vk (default) / dx"
     )
     parser.add_argument(
         "-o",

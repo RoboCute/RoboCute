@@ -1,28 +1,26 @@
 site_name: RoboCute Documentation
-site_description: Python-first 3D AIGC/Robotics development tool
+site_description: LuisaCompute-backed Vulkan 1.4+ frontier graphics, sparse SDF, physics, and AI R&D sandbox for HatFactory (HF)
 site_author: RoboCute Team
 site_url: https://robocute.github.io/robocute
 
 # Repository
 repo_name: robocute
 repo_url: https://github.com/robocute/robocute
-edit_uri: edit/main/docs/
+edit_uri: edit/dev/docs/
 
 # Copyright
-copyright: Copyright &copy; 2025 RoboCute Team
+copyright: Copyright &copy; 2026 RoboCute Team
 
 # Theme
 theme:
   name: material
   palette:
-    # Light mode
     - scheme: default
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    # Dark mode
     - scheme: slate
       primary: indigo
       accent: indigo
@@ -40,18 +38,11 @@ theme:
     - content.code.copy
   icon:
     repo: fontawesome/brands/github
-    logo: material/robot
+    logo: material/cube-outline
 
-# Plugins
 plugins:
   - search
-  - i18n:
-      default_language: en
-      languages:
-        en: English
-        zh: 中文
 
-# Extensions
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
@@ -66,34 +57,19 @@ markdown_extensions:
   - toc:
       permalink: true
 
-# Navigation
 nav:
   - Home: index.md
-  - Getting Started:
-      - Overview: getting-started/overview.md
-      - Installation: getting-started/installation.md
-      - Quick Start: getting-started/quickstart.md
+  - Build: BUILD.md
   - User Guide:
       - User Guide: UserGuide.md
       - Scene Management: user-guide/scene-management.md
-      - Node System: user-guide/node-system.md
       - Animation: user-guide/animation.md
-      - Editor: user-guide/editor.md
-  - Development: 
+  - Development:
       - Developer Guide: DeveloperGuide.md
       - Architecture: design/Architecture.md
       - Shader Variants: design/shader-variants.md
+      - Project Schema: design/project_schema.md
       - Development Log: devlog/README.md
-      - Building: BUILD.md
   - API Reference:
-      - Python API: api/python-api.md
-      - REST API: api/rest-api.md
-
-# Extra
-extra:
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/robocute/robocute
-  version:
-    provider: mike
-
+      - World API: api/world_api.md
+      - Luisa API: api/lc_api.md

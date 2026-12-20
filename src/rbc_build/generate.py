@@ -68,20 +68,6 @@ class WorldInterfaceModule(CodeModule):
     deps = [ResourceMetaModule]
 
 
-# from rbc_meta.types.editor_interface import OUT_CLASSES as OUT_EDITOR_INTERFACE_CLASSES
-
-
-# @codegen
-# class EditorInterfaceModule(CodeModule):
-#     name = "editor_interface"
-#     cpp_interface_header = "rbc/editor/runtime/include/generated/editor_interface.hpp"
-#     header_files = [
-#         "RBCEditorRuntime/infra/editor/EditorProject.h",
-#         "RBCEditorRuntime/infra/editor/EditorScene.h",
-#     ]
-#     classes = OUT_EDITOR_INTERFACE_CLASSES
-
-
 from rbc_meta.types.project_plugin import OUT_CLASSES as OUT_PROJECT_PLUGIN_CLASSES
 from rbc_meta.types.project_plugin import (
     SCHEMA_VERSION as PROJECT_SCHEMA_VERSION,
@@ -109,7 +95,6 @@ EXT_CLASSES.extend(OUT_WORLD_INTERFACE_CLASSES)
 EXT_CLASSES.extend(OUT_RESOURCE_CLASSES)
 EXT_CLASSES.append(AlphaCull)
 EXT_CLASSES.append(SpectrumAccumulationSpace)
-# EXT_CLASSES.extend(OUT_EDITOR_INTERFACE_CLASSES)
 
 
 @codegen

@@ -1,7 +1,6 @@
 {
   "schema_version": 2,
   "backends": [
-    "dx",
     "vk"
   ],
   "compile": {

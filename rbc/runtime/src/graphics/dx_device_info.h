@@ -13,9 +13,11 @@ public:
     IDXGIFactory2 *factory{};
     DirectXFuncTable const *funcTable{};
     luisa::BinaryIO const *shaderIo{};
+#ifndef LUISA_ENABLE_XIR
     IDxcCompiler3 *dxcCompiler{};
     IDxcLibrary *dxcLibrary{};
     IDxcUtils *dxcUtils{};
+#endif
     ID3D12DescriptorHeap *shaderDescriptor{};
     ID3D12DescriptorHeap *samplerDescriptor{};
     bool gpu_dump = false;
@@ -27,6 +29,16 @@ public:
     }
     RBC_RUNTIME_API luisa::optional<ExternalDevice> CreateExternalDevice() noexcept override;
     RBC_RUNTIME_API luisa::optional<GPUAllocatorSettings> GetGPUAllocatorSettings() noexcept override;
+#ifdef LUISA_ENABLE_XIR
+    RBC_RUNTIME_API void ReadbackDX12Device(
+        ID3D12Device *device,
+        IDXGIAdapter1 *adapter,
+        IDXGIFactory2 *factory,
+        DirectXFuncTable const *funcTable,
+        luisa::BinaryIO const *shaderIo,
+        ID3D12DescriptorHeap *shaderDescriptor,
+        ID3D12DescriptorHeap *samplerDescriptor) noexcept override;
+#else
     RBC_RUNTIME_API void ReadbackDX12Device(
         ID3D12Device *device,
         IDXGIAdapter1 *adapter,
@@ -38,6 +50,7 @@ public:
         IDxcUtils *dxcUtils,
         ID3D12DescriptorHeap *shaderDescriptor,
         ID3D12DescriptorHeap *samplerDescriptor) noexcept override;
+#endif
 
     RBC_RUNTIME_API DXGI_OUTPUT_DESC1 GetOutput(HWND window_handle);
     RBC_RUNTIME_API bool support_sdr_10() const;

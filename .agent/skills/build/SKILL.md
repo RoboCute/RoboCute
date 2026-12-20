@@ -158,15 +158,14 @@ From `xmake.lua` / `xmake/options.lua`:
 
 | Option | Description |
 |--------|-------------|
-| `rbc_editor` | Enable editor build |
-| `rbc_tools` | Enable tools build |
 | `rbc_oidn` | Enable OIDN plugin |
 | `rbc_tests` | Enable tests |
+| `rbc_ext_node` | Enable paused Electron N-API addon (default `false`) |
 | `lc_warnings` | Set to `all` to enable warning logs |
-| `lc_cpu_backend` | CPU backend |
-| `lc_cuda_backend` | CUDA backend (enabled) |
-| `lc_dx_backend` | DirectX backend (Windows) |
-| `lc_vk_backend` | Vulkan backend (enabled) |
+| `lc_cpu_backend` | CPU backend (disabled) |
+| `lc_cuda_backend` | CUDA backend (disabled by default) |
+| `lc_dx_backend` | DirectX backend (disabled — Vulkan is primary) |
+| `lc_vk_backend` | Vulkan backend (enabled — Vulkan 1.4+ / XIR primary) |
 | `lc_enable_mimalloc` | Enable mimalloc (enabled) |
 | `lc_enable_gui` | Enable GUI (enabled) |
 | `lc_enable_dsl` | Enable DSL (enabled) |
@@ -210,10 +209,10 @@ xmake show --target=<target_name>
 - `xmake/option_meta.lua` — option metadata
 - `xmake/interface_target.lua` — interface target definitions
 - `rbc/core/` — core data structures
-- `rbc/runtime/` — graphics, animation, physics, plugins
-- `rbc/editor/` — editor application
-- `rbc/tests/` — test targets
-- `rbc/extensions/` — Python extensions
+- `rbc/runtime/` — graphics, animation, world, IO, plugins
+- `rbc/render_plugin/` — render pipeline
+- `rbc/tests/` — Boost.UT test targets
+- `rbc/extensions/` — Python extensions (`ext_c`, `lcapi_c`) and paused `ext_node`
 
 ### `lc_basic_settings` Rule
 

@@ -520,7 +520,7 @@ def _make_reference_spot_light(scene: rbce.world.Scene) -> rbce.world.Entity:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=("dx", "vk"), default="dx")
+    parser.add_argument("--backend", choices=("vk", "dx"), default="vk")
     parser.add_argument("--resolution", type=_parse_resolution, default=(768, 768))
     parser.add_argument("--spp", type=int, default=256)
     parser.add_argument(

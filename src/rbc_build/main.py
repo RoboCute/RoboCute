@@ -9,7 +9,6 @@ from concurrent.futures import ThreadPoolExecutor, wait
 import time
 import importlib
 
-# from scripts.thirdparty_config import make_alembic_config, make_imath_config
 from rbc_build.prepare import (
     GIT_TASKS,
     SHADER_PATH,
@@ -528,7 +527,6 @@ def _run_prepare(auto_yes: bool = False, use_ssh: bool = False, electron_ext: bo
 
             lc_py_linkdir = os.path.join(py_path, "libs")
             options["lc_py_linkdir"] = to_slash(lc_py_linkdir)
-            options["rbc_editor"] = False  # TODO disable editor defaultly
             # Find libs starting with 'python'
             files = []
             if os.path.exists(lc_py_linkdir):

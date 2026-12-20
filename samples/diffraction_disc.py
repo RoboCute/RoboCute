@@ -434,7 +434,7 @@ class _DiscControlPanel:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=("dx", "vk"), default="dx")
+    parser.add_argument("--backend", choices=("vk", "dx"), default="vk")
     parser.add_argument(
         "--diffraction-type",
         choices=tuple(DIFFRACTION_TYPES),

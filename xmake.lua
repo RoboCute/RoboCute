@@ -9,7 +9,7 @@ includes('xmake/options.lua')
 lc_options = {
     lc_cpu_backend = false,
     lc_cuda_backend = false,
-    lc_dx_backend = is_host("windows"),
+    lc_dx_backend = false,
     lc_vk_backend = true,
     lc_enable_clangcxx = false,
     lc_enable_mimalloc = true,
@@ -25,8 +25,8 @@ lc_options = {
     lc_sdk_dir = "",
     -- lc_win_runtime = "MD",
     lc_metal_backend = is_host("macosx"),
-    lc_dx_cuda_interop = true,
-    lc_vk_cuda_interop = true,
+    lc_dx_cuda_interop = false,
+    lc_vk_cuda_interop = false,
     lc_enable_py = false,
     lc_enable_unity_build = true,
     lc_warnings = 'all',
@@ -35,9 +35,6 @@ lc_options = {
 }
 
 includes('xmake/py_codegen.lua', 'xmake/option_meta.lua', 'xmake/interface_target.lua')
-if has_config('rbc_editor') then
-    includes('xmake/qt/rbc_rules.lua') -- our special compilation rules for Qt
-end
 includes("thirdparty", "rbc")
 
 -- Suppress common third-party warnings for MSVC (cl.exe)

@@ -14,6 +14,9 @@ local function rbc_core_impl()
     rbc_set_pch('src/zz_pch.h')
     add_files('src/**.cpp')
     add_deps('rtm', 'RBCTracy')
+    if has_config('lc_enable_mimalloc') then
+        add_deps('mimalloc')
+    end
     add_defines('RBC_CORE_API=LUISA_DECLSPEC_DLL_EXPORT')
 end
 

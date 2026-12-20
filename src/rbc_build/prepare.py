@@ -113,33 +113,9 @@ GIT_TASKS = {
         "branch": None,
         "deps": ["lc"],
     },
-    "qt_node_editor": {
-        "subdir": "thirdparty/qt_node_editor",
-        "url": "https://github.com/RoboCute/nodeeditor.git",
-        "branch": None,
-        "deps": [],
-    },
     "ozz_animation": {
         "subdir": "thirdparty/ozz_animation",
         "url": "https://github.com/RoboCute/ozz-animation.git",
-        "branch": None,
-        "deps": [],
-    },
-    # "alembic": {
-    #     "subdir": "thirdparty/alembic",
-    #     "url": "https://github.com/RoboCute/alembic.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "Imath": {
-    #     "subdir": "thirdparty/Imath",
-    #     "url": "https://github.com/AcademySoftwareFoundation/Imath.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    "lib3ds": {
-        "subdir": "thirdparty/lib3ds",
-        "url": "https://github.com/vkocheryzhkin/lib3ds.git",
         "branch": None,
         "deps": [],
     },
@@ -155,67 +131,6 @@ GIT_TASKS = {
         "branch": None,
         "deps": [],
     },
-    # robotics
-    # "urdfdom_headers": {
-    #     "subdir": "thirdparty/urdfdom_headers",
-    #     "url": "https://github.com/ros/urdfdom_headers.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "console_bridge": {
-    #     "subdir": "thirdparty/console_bridge",
-    #     "url": "https://github.com/ros/console_bridge.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "urdfdom": {
-    #     "subdir": "thirdparty/urdfdom",
-    #     "url": "https://github.com/ros/urdfdom.git",
-    #     "branch": None,
-    #     "deps": ["urdfdom_headers", "tinyxml2", "console_bridge"],
-    # },
-    # "jolt_physics": {
-    #     "subdir": "thirdparty/jolt_physics",
-    #     "url": "https://github.com/RoboCute/JoltPhysics.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "acl": {
-    #     "subdir": "thirdparty/acl",
-    #     "url": "https://github.com/RoboCute/acl.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "cpptrace": {
-    #     "subdir": "thirdparty/cpptrace",
-    #     "url": "https://github.com/RoboCute/cpptrace.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "libigl": {
-    #     "subdir": "thirdparty/libigl",
-    #     "url": "https://github.com/RoboCute/libigl.git",
-    #     "branch": None,
-    #     "deps": [],
-    # },
-    # "eigen": {
-    #     "subdir": "thirdparty/eigen",
-    #     "url": "https://github.com/RoboCute/eigen.git",
-    #     "branch": "3.4",
-    #     "deps": [],
-    # },
-    # "cppitertools": {
-    #     "subdir": "thirdparty/cppitertools",
-    #     "url": "https://github.com/RoboCute/cppitertools.git",
-    #     "branch": "3.4",
-    #     "deps": [],
-    # },
-    # "dylib": {
-    #     "subdir": "thirdparty/dylib",
-    #     "url": "https://github.com/RoboCute/dylib.git",
-    #     "branch": "3.4",
-    #     "deps": [],
-    # },
 }
 OIDN_NAME = "oidn-2.3.3"
 SHADER_PATH = "rbc/shader"

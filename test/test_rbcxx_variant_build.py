@@ -284,15 +284,15 @@ def test_variant_build_is_incremental_noop(tmp_path: Path) -> None:
         _kv("--compiler", RBCXX),
         "--hostgen",
         _kv("--host-out", host_out),
-        "--backend=dx",
+        "--backend=vk",
     ]
     first = _run_rbcxx(*args)
     assert first.returncode == 0, first.stderr
-    manifest_path = build_root / "shader_build_dx" / "shader_manifest.json"
+    manifest_path = build_root / "shader_build_vk" / "shader_manifest.json"
     assert manifest_path.is_file()
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
-    assert manifest["backend"] == "dx"
+    assert manifest["backend"] == "vk"
     assert len(manifest["input_id"]) == 64
     assert len(manifest["build_id"]) == 64
     assert (host_out / ".shader_input_id").is_file()
@@ -304,12 +304,12 @@ def test_variant_build_is_incremental_noop(tmp_path: Path) -> None:
             if p.is_file()
         }
 
-    before_backend = snapshot(build_root / "shader_build_dx")
+    before_backend = snapshot(build_root / "shader_build_vk")
     before_host = snapshot(host_out)
 
     second = _run_rbcxx(*args)
     assert second.returncode == 0, second.stderr
-    assert snapshot(build_root / "shader_build_dx") == before_backend
+    assert snapshot(build_root / "shader_build_vk") == before_backend
     assert snapshot(host_out) == before_host
     # No recompilation messages on the fast path.
     assert "compiling" not in second.stdout.lower()
@@ -317,22 +317,22 @@ def test_variant_build_is_incremental_noop(tmp_path: Path) -> None:
     # --rebuild invalidates the fast path and still produces a valid build.
     rebuilt = _run_rbcxx(*args, "--rebuild")
     assert rebuilt.returncode == 0, rebuilt.stderr
-    assert snapshot(build_root / "shader_build_dx") == before_backend or (
-        (build_root / "shader_build_dx" / "shader_manifest.json").is_file()
+    assert snapshot(build_root / "shader_build_vk") == before_backend or (
+        (build_root / "shader_build_vk" / "shader_manifest.json").is_file()
     )
     verify = _run_rbcxx(
         "--variant=verify",
         _kv("--project-root", REPOSITORY_ROOT),
         _kv("--build-root", build_root),
-        "--backend=dx",
+        "--backend=vk",
     )
     assert verify.returncode == 0, verify.stderr
 
     # --rebuild bypasses the fast path; a later run is a fast no-op again.
-    after_rebuild = snapshot(build_root / "shader_build_dx")
+    after_rebuild = snapshot(build_root / "shader_build_vk")
     rebuilt_again = _run_rbcxx(*args)
     assert rebuilt_again.returncode == 0, rebuilt_again.stderr
-    assert snapshot(build_root / "shader_build_dx") == after_rebuild
+    assert snapshot(build_root / "shader_build_vk") == after_rebuild
     assert "compiling" not in rebuilt_again.stdout.lower()
 
 
@@ -361,7 +361,7 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
         _kv("--compiler", RBCXX),
         "--hostgen",
         _kv("--host-out", host_out),
-        "--backend=dx",
+        "--backend=vk",
     ]
 
     def snapshot(path: Path) -> dict[str, tuple[int, str]]:
@@ -373,7 +373,7 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
 
     first = _run_rbcxx(*args)
     assert first.returncode == 0, first.stderr
-    manifest_path = build_root / "shader_build_dx" / "shader_manifest.json"
+    manifest_path = build_root / "shader_build_vk" / "shader_manifest.json"
 
     def compile_keys(manifest: dict) -> dict[str, str]:
         def selection_key(selection: dict) -> str:
@@ -388,12 +388,12 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
     first_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     input_id_before = first_manifest["input_id"]
     keys_before = compile_keys(first_manifest)
-    before = snapshot(build_root / "shader_build_dx")
+    before = snapshot(build_root / "shader_build_vk")
 
     # Unchanged inputs: second run is a fast no-op.
     second = _run_rbcxx(*args)
     assert second.returncode == 0, second.stderr
-    assert snapshot(build_root / "shader_build_dx") == before
+    assert snapshot(build_root / "shader_build_vk") == before
     assert "compiling" not in second.stdout.lower()
 
     # Edit one shader source (copy, not the repo tree).
@@ -404,7 +404,7 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
 
     third = _run_rbcxx(*args)
     assert third.returncode == 0, third.stderr
-    after = snapshot(build_root / "shader_build_dx")
+    after = snapshot(build_root / "shader_build_vk")
 
     # The edited logical program and its default artifact change bytes.
     assert after["path_tracer/offline_pt.bin"] != before["path_tracer/offline_pt.bin"]
@@ -433,7 +433,7 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
         "--variant=verify",
         _kv("--project-root", REPOSITORY_ROOT),
         _kv("--build-root", build_root),
-        "--backend=dx",
+        "--backend=vk",
     )
     assert verify.returncode == 0, verify.stderr
 
@@ -450,16 +450,11 @@ def test_variant_build_edit_source_rebuilds_only_affected(tmp_path: Path) -> Non
             assert keys_after[key] != keys_before[key], key
         else:
             assert keys_after[key] == keys_before[key], key
-    for key in keys_before:
-        if "offline_pt" in key:
-            assert keys_after[key] != keys_before[key], key
-        else:
-            assert keys_after[key] == keys_before[key], key
 
     # A following run is a fast no-op again.
     fourth = _run_rbcxx(*args)
     assert fourth.returncode == 0, fourth.stderr
-    assert snapshot(build_root / "shader_build_dx") == after
+    assert snapshot(build_root / "shader_build_vk") == after
     assert "compiling" not in fourth.stdout.lower()
 
 
@@ -481,5 +476,5 @@ def test_artifact_publish_verify_wraps_rbcxx_errors(tmp_path: Path) -> None:
     from rbc_build.shader_common import ShaderVariantError
 
     with pytest.raises(ShaderVariantError) as excinfo:
-        verify_shader_root(tmp_path / "missing-root", "dx")
+        verify_shader_root(tmp_path / "missing-root", "vk")
     assert "shader_manifest" in str(excinfo.value)

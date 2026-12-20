@@ -45,7 +45,7 @@ int main(int argc, char *argv[]) {
         RuntimeStaticBase::dispose_all();
     });
 
-    luisa::string backend = "dx";
+    luisa::string backend = "vk";
     if (argc >= 2) {
         backend = argv[1];
     }

@@ -8,7 +8,9 @@
 using namespace luisa;
 using namespace luisa::compute;
 struct DXOidnCheckerExt : public DirectXDeviceConfigExt {
+#ifndef LUISA_ENABLE_XIR
     [[nodiscard]] bool LoadDXC() const noexcept override { return false; }
+#endif
 };
 struct VKOidnCheckerExt : public VulkanDeviceConfigExt {
     [[nodiscard]] bool load_dxc() const noexcept override { return false; }

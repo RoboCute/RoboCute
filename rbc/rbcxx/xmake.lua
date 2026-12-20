@@ -30,13 +30,15 @@ after_build(function(target)
     end
     local dst_dir = path.join(os.projectdir(), "build/tool/rbcxx")
     os.mkdir(dst_dir)
-    local files = {"rbcxx.exe", "dxcompiler.dll", "dxil.dll", "rbc-lc-clangcxx.dll", "luisa-core.dll",
+    local files = {"rbcxx.exe", "rbc-lc-clangcxx.dll", "luisa-core.dll",
                    "luisa-runtime.dll", "luisa-tile.dll"}
     if has_config("lc_vk_backend") then
         table.insert(files, "luisa-backend-vk.dll")
     end
     if has_config("lc_dx_backend") then
         table.insert(files, "luisa-backend-dx.dll")
+        table.insert(files, "dxcompiler.dll")
+        table.insert(files, "dxil.dll")
     end
     for i, v in ipairs(files) do
         local src = path.join(target:targetdir(), v)

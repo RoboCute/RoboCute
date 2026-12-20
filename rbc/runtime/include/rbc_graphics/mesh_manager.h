@@ -8,7 +8,6 @@
 #include <luisa/runtime/rtx/accel.h>
 #include <luisa/runtime/rtx/mesh.h>
 #include <luisa/runtime/rtx/aabb.h>
-#include <luisa/backends/ext/dstorage_ext.hpp>
 #include <luisa/core/fiber.h>
 #include <luisa/vstl/common.h>
 #include <luisa/vstl/pool.h>
