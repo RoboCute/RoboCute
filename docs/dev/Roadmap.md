@@ -1,118 +1,69 @@
-# RoboCute Roadmap
+# RoboCute Roadmap（2026-12 重启 · HF 前沿科研实验场版）
 
-**最后更新**: 2026-02-01  
-**当前版本**: v0.3 (实现中)
-
-这是 RoboCute 项目的整体开发规划文档。详细的版本开发日志请参见 [devlog/version/](../devlog/version/) 目录。
-
----
-
-## 版本概览
-
-| 版本 | 状态 | 时间 | 主题 |
-|------|------|------|------|
-| v0.1 | ✅ 完成 | 2025年11月 | MVP - 最小可行产品 |
-| v0.2 | ✅ 完成 | 2025年12月 | 代码重构与架构优化 |
-| v0.3 | 🚧 实现中 | 2026年1-3月 | 案例驱动的功能补充 |
-| v0.4 | 🎯 计划中 | 2026年4-6月 | 功能拓展与发布流程 |
-| v1.0 | 📋 规划中 | 2026年下半年 | 首个稳定版本 |
+**最后更新**: 2026-12-20  
+**当前分支**: `hf_dev`（旧版重启前基线已归档为 tag `archive/pre-hf-reboot-202612`）  
+**云端项目管理**: SailZen Studio (`slug = robocute`, 前缀 `ROBO`) · 接入指南见 [sailzen-integration.md](../sailzen-integration.md)
 
 ---
 
-## v0.3 当前进度 (2026年1月-3月)
+## 1. 北极星指标（North Star）
 
-### 核心目标
-以**案例驱动开发**模式，通过实现具体应用案例来补充底层能力。
+RoboCute 不再承担通用桌面编辑器或旧版 ComfyUI 节点流宿主职责，而是作为独立游戏 **HatFactory (HF)** 的**前沿图形、稀疏 SDF、物理与 AI 科研实验场**，与 HF 共用 **LuisaCompute (`next` / Vulkan 1.4+ / XIR)** 后端。未来迭代严格围绕两条北极星主轴展开：
 
-### 主要任务
-
-#### 1. Project 系统 (进行中)
-- [x] 双阶段项目加载
-- [x] Entity 数据序列化
-- [ ] RBC 命令行工具
-- [ ] Project 结构完整定义
-
-#### 2. 渲染增强 
-
-- [x] 默认天空盒生成
-- [x] CUDA Headless 模式
-- [x] 编辑线修复
-- [x] 调试可视化
-
-#### 3. Python 绑定 
-
-- [x] Python codegen 重构
-- [x] 内置 Image API
-- [x] LuisaCompute 绑定
-- [x] 完整 API 封装
-
-#### 4. 案例：机器人底盘仿真
-- [ ] 差速/阿克曼/履带/麦轮底盘
-- [ ] 路径规划集成
-- [ ] 地图编辑器
-
-#### 5. 案例：物理驱动角色动画
-- [ ] B-Spline Lattice 变形
-- [ ] 物理约束系统
-- [ ] SRBTrack 论文复现
-
-详见: [v0.3 详细计划](../devlog/version/v03.md)
+1. **高效稀疏 SDF 场景渲染、流送与动态形变/动画**：攻克大规模稀疏体素/Brick 流送压缩、GPU 空间查询、实时 Raymarch/混合渲染及泥塑动态形变动画的性能与画质上限。
+2. **产品级 Vulkan 1.4+ / XIR 渲染器与科研复现底座**：沉淀面向生产可移植的渲染器架构，系统性探索稳定四面体 Splat 渲染、自研泥塑/瓷偶 NPR 材质、实时/离线光线追踪、IPC 接触物理（齿轮/刚柔体）、AI 动画决策与 BattleSim RL / 论文复现，验证成熟后反哺 HF 魔改 Godot 引擎。
 
 ---
 
-## v0.4 规划 (2026年4月-6月)
+## 2. 真实演进线与 2026-12-20 重启基线
 
-### 核心目标
-转向"可用"阶段，完善打包发布流程，建立社区。
-
-### 主要任务
-- [ ] 官方插件实现 (Particle IR 等)
-- [ ] 打包发行流程 (uv, pypi)
-- [ ] 版本更新和兼容性规则
-- [ ] 教程与文档完善
-- [ ] 社区宣传与运营
-
-详见: [v0.4 详细计划](../devlog/version/v04.md)
+| 阶段 | 时间 | 关键里程碑与状态 |
+|---|---|---|
+| 引擎地基 | 2026-02 ~ 03 | `codegenx` 反射代码生成、`AnimComponent`、`lcpp`/`lcgs` 迁移完成 |
+| 管线重构 | 2026-07 ~ 08 | 离线路径追踪模块化、`shader_variants`、`rbcxx` + LLVM 22 + Python 3.14 升级完成 |
+| 桌面壳探索（已暂停） | 2026-10 | Electron N-API (`rbc/extensions/ext_node`) 与 `samples/electron` 已冻结暂停；未提交的 `@robocute/dsh-plugin` 草稿已清理，`feature/sikao-node-runtime` 历史提交 `92b7a152` 保留备查 |
+| **重启清场与纯 Vulkan 升级** | **2026-12-20** | **已完成**：移除 Qt 编辑器、旧版 ComfyUI/FastAPI 节点流与死第三方库（净删 36.7 万行）；`thirdparty/LuisaCompute` 升级至最新 `origin/next`（`65122a352`，含已推送上游的 `ast2xir` 修复与 `EASTL 8b64146` 对齐修复）；全线切换纯 Vulkan 1.4+；`xmake`、`pre-pack`、7 个 C++ Boost.UT、30 项 `pytest`（含冷缓存增量着色器构建）与 RTX 5070 Ti 实机 GPU 冒烟全部通过；接入 SailZen PM 控制面 |
 
 ---
 
-## v1.0 愿景
+## 3. 五大科研长期主题与阶段路线
 
-### 核心能力
-1. **Python-First API**: 完整的 Python API，支持所有核心功能
-2. **节点式工作流**: 成熟的 ComfyUI 风格节点系统
-3. **物理模拟**: 刚体、软体、流体模拟支持
-4. **AI 集成**: text2image、text2model、text2anim 工作流
-5. **跨平台编辑器**: Windows/Linux/macOS 支持
-
-### 应用场景
-- 机器人仿真与可视化
-- 3D AIGC 工作流
-- 动画/游戏原型开发
-- 教学与研究
+| Track Key | 科研方向 | 阶段目标与验收指标 |
+|---|---|---|
+| `sparse-sdf-scene` | **高效稀疏 SDF 场景渲染、流送与动态形变/动画**（北极星 1） | 1) 构建稀疏体素/Brick 流送与压缩渲染基线（RTX 5070 Ti 1440p 帧耗时、显存占用与流送吞吐基准）；<br>2) 验证动态稀疏 SDF 局部脏区更新与无骨骼/物理驱动形变动画 |
+| `prod-vk-renderer` | **产品级 Vulkan 1.4+ / XIR 渲染器与 NPR / 光追 / 四面体 Splat**（北极星 2） | 1) 梳理 `rbc_render_plugin` 可组合 Pass 框架；<br>2) 探索稳定四面体 Splat 渲染原型；<br>3) 验证自研泥塑/瓷偶 NPR 材质与光追/路径追踪混合着色 |
+| `physics-ipc-sim` | **IPC 增量势接触物理（齿轮/刚柔体耦合）** | 接入 IPC 求解器原型，验证复杂机械齿轮无穿透啮合及与稀疏 SDF 场景的双向碰撞交互 |
+| `ai-anim-battlesim-rl` | **AI 动画决策、BattleSim RL 与论文复现** | 搭建低摩擦 Python + Vulkan 实验脚手架，支持 BattleSim 强化学习训练循环与物理/AI 动画顶会论文复现 |
+| `lc-vk-infra` | **LuisaCompute `next` / Vulkan 1.4+ / `rbcxx` 编译链** | 维护与 HF 一致的 Strict-XIR / Vulkan 1.4+ 底座与自动化门禁，持续向上游反哺编译器与后端修复 |
 
 ---
 
-## 长期规划
+## 4. 近期里程碑规划（2026-12 ~ 2027-Q1）
 
-### 技术方向
-- 更多 AI 模型集成
-- 复杂物理场景 (流体、布料)
-- 分布式计算支持
-- VR/AR 集成
-
-### 生态建设
-- 社区节点库
-- 教学案例库
-- 插件市场
-- 企业支持
+- **M0（已完成 · 2026-12-20）— 重启清场、纯 Vulkan 1.4+ 基线与 SailZen PM 接入**（`ROBO-1`）
+  - 精简代码库、升级 LC `next` + 上游修复推送、全量构建/单测/GPU 冒烟全绿、接入 SailZen Studio 与对齐白板。
+- **M1（计划中 · 2027-W02）— 稀疏 SDF 场景渲染与流送量化基线**（`ROBO-2`）
+  - 跑通稀疏体素 SDF 场景加载/流送/实时渲染与性能/显存评测脚本，形成面向 HF 的可迁移结论。
+- **M2（计划中 · 2027-W04）— 产品级渲染器 Pass 抽象与四面体 Splat / NPR + 光追原型**（`ROBO-3`, `ROBO-4`）
+  - 建立可复用实验 Pass 接口，跑通稳定四面体 Splat 与泥塑 NPR + 光追混合着色验证，以及动态 SDF 形变原型。
+- **M3（计划中 · 2027-W06）— IPC 齿轮物理耦合与 BattleSim RL / AI 动画实验闭环**（`ROBO-5`, `ROBO-6`）
+  - 完成 IPC 齿轮接触仿真最小闭环与 BattleSim RL / AI 动画脚手架验证。
 
 ---
 
-## 相关文档
+## 5. 快速回归与同步入口
 
-- [开发日志](../devlog/README.md)
-- [v0.3 详细计划](../devlog/version/v03.md)
-- [实现检查清单](implementation_checklist.md)
-- [项目结构规范](../design/ProjectStructure.md)
+```powershell
+# 全量构建与打包
+uv run gen
+xmake f -p windows -m releasedbg --toolchain=clang-cl -c
+xmake -j 24
+uv run pre-pack releasedbg
 
+# 测试门禁
+uv run pytest -v
+
+# SailZen PM 同步与体检
+uv run python scripts/rbc_req.py list --status all
+uv run python scripts/rbc_req.py readiness
+```

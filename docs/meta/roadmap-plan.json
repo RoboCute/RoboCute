@@ -1,0 +1,349 @@
+{
+  "tracks": [
+    {
+      "track_key": "sparse-sdf-scene",
+      "title": "高效稀疏 SDF 场景渲染、流送与动态形变/动画体系",
+      "category": "research",
+      "cadence_policy": "milestone",
+      "status": "active",
+      "owner_type": "hybrid",
+      "current_stage": "M0 已完成纯 Vulkan 1.4+ 底座与 voxel_sdf/aabb_voxel 资源保留；启动 M1（ROBO-2）稀疏体素 SDF 流送与实时渲染量化基线",
+      "goal": "【北极星主轴 1】攻克面向 HF 大场景与泥塑/瓷偶上限的稀疏体素 SDF 场景流送、压缩、GPU 空间查询与动态形变动画体系，沉淀可工程化移植回 HF 魔改 Godot 的核心算法。",
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "rbc/runtime/include/rbc_world/resources/voxel_sdf.h",
+        "rbc/runtime/include/rbc_world/resources/aabb_voxel.h",
+        "rbc/render_plugin/include/rbc_render/pt_pipeline.h"
+      ],
+      "vault_notes": [
+        "project.robocute.research.sparse-sdf"
+      ]
+    },
+    {
+      "track_key": "prod-vk-renderer",
+      "title": "产品级 LuisaCompute Vulkan 1.4+ / XIR 渲染器与 NPR / 光追 / 四面体 Splat",
+      "category": "rendering",
+      "cadence_policy": "milestone",
+      "status": "active",
+      "owner_type": "hybrid",
+      "current_stage": "纯 Vulkan 1.4+ (RTX 5070 Ti API 1.4.351) 全量编译、pre-pack 与 GPU 冒烟全绿；启动 ROBO-3 产品级 Pass 框架梳理与四面体 Splat / NPR + 光追原型",
+      "goal": "【北极星主轴 2】构建可扩展的产品级 Vulkan 1.4+ / XIR 渲染器架构，探索稳定四面体 Splat、自研泥塑/瓷偶 NPR 材质与实时/离线光追混合管线。",
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "docs/design/shader-variants.md",
+        "rbc/render_plugin/xmake.lua",
+        "rbc/shader/shader_variants.json"
+      ],
+      "vault_notes": [
+        "project.robocute.research.prod-renderer"
+      ]
+    },
+    {
+      "track_key": "physics-ipc-sim",
+      "title": "IPC 增量势接触物理（齿轮/刚柔体耦合）与 SDF 场景交互仿真",
+      "category": "research",
+      "cadence_policy": "milestone",
+      "status": "active",
+      "owner_type": "hybrid",
+      "current_stage": "已清理废弃 cpp-ipc 与旧 Jolt 残片；规划 ROBO-5 接入 IPC 求解器并验证机械齿轮与稀疏 SDF 场景无穿透接触耦合",
+      "goal": "验证高稳定性 IPC 接触物理（特别是复杂齿轮啮合与刚柔体耦合）及与稀疏 SDF 碰撞查询的联动，为 HF 机械工厂与泥塑物理交互提供上限储备。",
+      "repo_paths": [
+        "docs/design/pipeline/uipc_physics.md",
+        "docs/dev/Roadmap.md"
+      ],
+      "vault_notes": [
+        "project.robocute.research.physics-ipc"
+      ]
+    },
+    {
+      "track_key": "ai-anim-battlesim-rl",
+      "title": "AI 动画决策、BattleSim 强化学习与前沿图形/AI 论文复现",
+      "category": "research",
+      "cadence_policy": "milestone",
+      "status": "active",
+      "owner_type": "ai",
+      "current_stage": "已剥离旧版 ComfyUI 节点流，保留精简 Python + ozz 动画与 Vulkan 计算底座；规划 ROBO-6 BattleSim RL 与 AI 动画复现脚手架",
+      "goal": "提供低摩擦 Python + Vulkan 1.4+ 实验环境，支撑 BattleSim 强化学习接入、AI 角色动画控制决策以及前沿图形/仿真论文独立复现。",
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "docs/user-guide/animation.md",
+        "src/robocute/animation/"
+      ],
+      "vault_notes": [
+        "project.robocute.research.ai-anim-rl"
+      ]
+    },
+    {
+      "track_key": "lc-vk-infra",
+      "title": "LuisaCompute next / Vulkan 1.4+ / rbcxx 编译链与上游协同底座",
+      "category": "engine",
+      "cadence_policy": "milestone",
+      "status": "active",
+      "owner_type": "hybrid",
+      "current_stage": "LC next 已对齐至 65122a352（上游已合入 EASTL 8b64146 与 ast2xir a70c2fc25 修复），rbcxx Strict-XIR + clang-cl releasedbg 与 SailZen PM 闭环全绿",
+      "goal": "保持 RoboCute 与 HF 共用的 LuisaCompute next / Vulkan 1.4+ / Strict-XIR / rbcxx 工具链高健康度，并将验证通过的编译器与后端修复持续回推上游。",
+      "repo_paths": [
+        "AGENTS.md",
+        "docs/BUILD.md",
+        "docs/sailzen-integration.md",
+        "rbc/clangcxx/src/llvm/ASTConsumer.cpp",
+        "xmake.lua"
+      ],
+      "vault_notes": [
+        "project.robocute.infra.luisa-vk"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate_key": "fast-cpp-py-gate",
+      "title": "C++ Boost.UT (7 套件) + Python pytest 快速单测门禁",
+      "required_caps": [
+        "python"
+      ],
+      "job_template": {
+        "job_type": "gate_check",
+        "payload": {
+          "suite": "fast"
+        }
+      }
+    },
+    {
+      "gate_key": "vk-shader-e2e-gate",
+      "title": "rbcxx 纯 Vulkan 1.4+ 增量着色器构建 + RTX 5070 Ti 实机 GPU 冒烟门禁",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "job_template": {
+        "job_type": "gate_check",
+        "payload": {
+          "suite": "full"
+        }
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "plan_key": "rbc-m0-reboot-vk-sailzen",
+      "title": "[M0 · 已完成] 仓库重启清场、LC next 纯 Vulkan 1.4+ 迁移、上游修复推送与 SailZen PM 接入",
+      "description": "完成 RoboCute 向 HF 前沿科研实验场的定位切换（分支 hf_dev，旧基线 tag archive/pre-hf-reboot-202612）：移除 Qt 编辑器与旧版 ComfyUI/FastAPI 节点流（净删 36.7 万行），暂停冻结 Electron/dsh/sikao；升级 thirdparty/LuisaCompute 至 origin/next (65122a352) 并将 EASTL 8b64146 与 ast2xir a70c2fc25 修复推送至上游；全量构建、pre-pack、7 个 C++ Boost.UT、30 项 pytest（含增量着色器编译）及 RTX 5070 Ti Vulkan 1.4.351 实机 GPU 冒烟全部通过；接入 SailZen PM（scripts/rbc_req.py、scripts/worker_handlers.py、.agent/skills/sailzen-pm/SKILL.md）并清理同步云端对齐白板与科研章程。",
+      "req_type": "tech",
+      "status": "done",
+      "priority": "P0",
+      "executor_type": "hybrid",
+      "est_hours": 8.0,
+      "week_index": 1,
+      "track_key": "lc-vk-infra",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "preferred_node": "sail",
+      "stream": "infra",
+      "acceptance_criteria": [
+        "xmake releasedbg 纯 Vulkan 全目标（含 shader_build_vk / rbc_render_plugin / rbc_ext_c / lcapi_c）零错误构建并 pre-pack 成功",
+        "7 个 C++ Boost.UT 与 30 项 Python pytest（含 RBCXX_RUN_BUILD_TESTS=1）及 RTX 5070 Ti GPU 冒烟全绿",
+        "EASTL 8b64146 与 LuisaCompute a70c2fc25/65122a352 已推送上游，SailZen 云端白板与 ROBO 计划同步完成"
+      ],
+      "repo_paths": [
+        "AGENTS.md",
+        "docs/dev/Roadmap.md",
+        "docs/sailzen-integration.md",
+        "scripts/rbc_req.py",
+        "scripts/worker_handlers.py"
+      ],
+      "tags": [
+        "m0",
+        "reboot-202612",
+        "vulkan-1.4",
+        "sailzen-pm",
+        "done"
+      ]
+    },
+    {
+      "plan_key": "rbc-m1-sparse-sdf-streaming-baseline",
+      "title": "[M1 · 北极星 1] 高效稀疏体素 SDF 场景流送、压缩与实时 Vulkan 1.4+ 渲染量化基线",
+      "description": "围绕北极星主轴 1，基于现有 VoxelSDF / AABBVoxel 资源与 LuisaCompute Vulkan 1.4+ 管线，设计并实现稀疏体素砖池（Brick Pool）按需流送、稀疏加速结构与实时 Raymarch/混合着色原型；搭建自动化性能与显存评测脚本（RTX 5070 Ti 1440p 帧耗时 P50/P99、显存占用、流送吞吐与画质对比），并明确可移植回 HF 魔改 Godot 引擎（WorldBrickField）的接口边界。",
+      "req_type": "research",
+      "status": "planned",
+      "priority": "P0",
+      "executor_type": "hybrid",
+      "est_hours": 10.0,
+      "week_index": 2,
+      "track_key": "sparse-sdf-scene",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "preferred_node": "sail",
+      "stream": "sparse_sdf",
+      "depends_on_plan_keys": [
+        "rbc-m0-reboot-vk-sailzen"
+      ],
+      "acceptance_criteria": [
+        "实现稀疏体素 SDF 场景流送与实时 Vulkan 渲染原型，支持动态视口移动下的砖块加载/淘汰",
+        "产出可复现基准脚本，量化记录 RTX 5070 Ti 1440p P99 帧耗时、显存占用与流送带宽，并沉淀 HF 移植评估纪要"
+      ],
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "rbc/runtime/include/rbc_world/resources/voxel_sdf.h",
+        "rbc/runtime/include/rbc_world/resources/aabb_voxel.h",
+        "rbc/render_plugin/include/rbc_render/pt_pipeline.h"
+      ],
+      "tags": [
+        "m1",
+        "north-star",
+        "sparse-sdf",
+        "streaming",
+        "P0"
+      ]
+    },
+    {
+      "plan_key": "rbc-m2-prod-renderer-splat-npr",
+      "title": "[M2 · 北极星 2] 产品级 Vulkan 1.4+ 渲染器 Pass 抽象与稳定四面体 Splat / NPR + 光追原型",
+      "description": "围绕北极星主轴 2，重构并清晰化 rbc_render_plugin 的可组合 Pass 扩展接口，使其既能承接离线/实时路径追踪与 OIDN 降噪，又能低摩擦挂载前沿渲染实验；在此基础上优先验证：(1) 稳定四面体 Splat 渲染原型与排序/抗闪烁评估；(2) 面向 HF 泥塑/瓷偶美学的自研 NPR 材质与光追软阴影/反射混合着色实验。",
+      "req_type": "research",
+      "status": "planned",
+      "priority": "P0",
+      "executor_type": "hybrid",
+      "est_hours": 12.0,
+      "week_index": 3,
+      "track_key": "prod-vk-renderer",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "preferred_node": "sail",
+      "stream": "prod_renderer",
+      "depends_on_plan_keys": [
+        "rbc-m0-reboot-vk-sailzen"
+      ],
+      "acceptance_criteria": [
+        "形成可组合的 Vulkan 1.4+ 实验 Pass 接入规范（支持通过 Python 脚本快速装配并跑通离屏/窗口渲染）",
+        "交付至少 1 套稳定四面体 Splat 原型与 1 套自研 NPR + 光追混合材质对比实验，附帧耗时与视觉对比图"
+      ],
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "rbc/render_plugin/include/rbc_render/pipeline.h",
+        "rbc/render_plugin/include/rbc_render/pt_pipeline.h",
+        "rbc/runtime/include/rbc_world/resources/gaussian_splat.h"
+      ],
+      "tags": [
+        "m2",
+        "north-star",
+        "prod-renderer",
+        "tet-splat",
+        "npr",
+        "raytracing",
+        "P0"
+      ]
+    },
+    {
+      "plan_key": "rbc-m2-dynamic-sdf-deform-anim",
+      "title": "[M2 · 北极星 1] 动态稀疏 SDF 局部形变、脏砖重建与无骨骼动画管线验证",
+      "description": "面向 HF 泥塑/瓷偶动态形变与大世界动态交互需求，验证在稀疏体素 SDF 场景中执行局部实时编辑/形变（Boolean / 挤压拉伸 / 破碎剥壳）、GPU 脏砖异步重建与低开销动画驱动的上限，评估帧预算与时间稳定性。",
+      "req_type": "research",
+      "status": "planned",
+      "priority": "P1",
+      "executor_type": "hybrid",
+      "est_hours": 8.0,
+      "week_index": 4,
+      "track_key": "sparse-sdf-scene",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "preferred_node": "sail",
+      "stream": "sparse_sdf",
+      "depends_on_plan_keys": [
+        "rbc-m1-sparse-sdf-streaming-baseline"
+      ],
+      "acceptance_criteria": [
+        "实现 GPU 稀疏 SDF 动态局部形变与脏砖增量重建 Demo，记录单帧重建耗时与吞吐上限",
+        "输出与 HF 12fps/120fps 双轨语义形变管线的耦合评估结论"
+      ],
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "rbc/runtime/include/rbc_world/resources/voxel_sdf.h",
+        "docs/user-guide/animation.md"
+      ],
+      "tags": [
+        "m2",
+        "north-star",
+        "sparse-sdf",
+        "animation",
+        "deformation"
+      ]
+    },
+    {
+      "plan_key": "rbc-m3-ipc-gear-physics",
+      "title": "[M3 · 物理仿真] IPC 增量势接触物理（齿轮啮合）接入与稀疏 SDF 碰撞耦合原型",
+      "description": "依托 libuipc / GPU IPC 路线验证无穿透刚柔体与复杂机械齿轮啮合仿真，并探索 IPC 接触约束与稀疏 SDF 场景距离场查询的高效耦合，为 HF 机械舞台与泥塑物理交互提供前沿技术储备。",
+      "req_type": "research",
+      "status": "backlog",
+      "priority": "P1",
+      "executor_type": "hybrid",
+      "est_hours": 10.0,
+      "week_index": 5,
+      "track_key": "physics-ipc-sim",
+      "required_caps": [
+        "gpu-16g-fast",
+        "python"
+      ],
+      "preferred_node": "sail",
+      "stream": "physics_ipc",
+      "depends_on_plan_keys": [
+        "rbc-m1-sparse-sdf-streaming-baseline"
+      ],
+      "acceptance_criteria": [
+        "跑通齿轮啮合 IPC 无穿透仿真最小示例并通过 RoboCute Vulkan 渲染器实时可视化",
+        "验证稀疏 SDF 距离/梯度查询作为静态或动态碰撞体参与接触约束的可行性与单步耗时"
+      ],
+      "repo_paths": [
+        "docs/design/pipeline/uipc_physics.md",
+        "docs/dev/Roadmap.md"
+      ],
+      "tags": [
+        "m3",
+        "ipc",
+        "physics",
+        "gears"
+      ]
+    },
+    {
+      "plan_key": "rbc-m3-battlesim-rl-ai-anim",
+      "title": "[M3 · AI & 论文复现] BattleSim 强化学习接入与 AI 动画决策实验脚手架",
+      "description": "建立面向 BattleSim 强化学习与物理/AI 驱动角色动画论文复现的轻量 Python 实验脚手架：定义标准化环境接口、离线/实时可视化回放钩子与 SailZen ExperimentRun 指标回传规范，支持在 sail (5070Ti) 与 sail-ldl (4090) 上跑批训练与对比。",
+      "req_type": "research",
+      "status": "backlog",
+      "priority": "P2",
+      "executor_type": "ai",
+      "est_hours": 8.0,
+      "week_index": 6,
+      "track_key": "ai-anim-battlesim-rl",
+      "required_caps": [
+        "python"
+      ],
+      "stream": "ai_rl",
+      "depends_on_plan_keys": [
+        "rbc-m0-reboot-vk-sailzen"
+      ],
+      "acceptance_criteria": [
+        "搭建 BattleSim RL / AI 动画训练与 RoboCute 可视化回放最小闭环",
+        "跑通 1 轮端到端训练指标记录并沉淀可复用的论文复现模板"
+      ],
+      "repo_paths": [
+        "docs/dev/Roadmap.md",
+        "docs/user-guide/animation.md"
+      ],
+      "tags": [
+        "m3",
+        "battlesim",
+        "rl",
+        "ai-animation",
+        "paper-repro"
+      ]
+    }
+  ]
+}

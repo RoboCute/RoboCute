@@ -1,0 +1,192 @@
+{
+  "shared_context": "RoboCute（2026-12-20 重启）正式定位为独立游戏 HatFactory (HF) 的前沿图形、稀疏 SDF、物理与 AI 科研实验场，与 HF 共用 LuisaCompute (next / Vulkan 1.4+ / Strict-XIR) 后端，当前活跃分支为 `hf_dev`（重启前旧基线已打 tag `archive/pre-hf-reboot-202612`）。\n\n【清理与基线同步 2026-12-20】彻底结束旧版「Next Level AIGC / 暂停前收尾」阶段：已移除 Qt 编辑器、旧版 ComfyUI/FastAPI 节点流与废弃第三方库（净清理约 36.7 万行）；Electron 壳层（rbc/extensions/ext_node、samples/electron）原位暂停冻结；未提交的 @robocute/dsh-plugin 草稿已清理，feature/sikao-node-runtime 既有提交 92b7a152 原样保留；thirdparty/LuisaCompute 已升级至最新 origin/next (65122a352) 且上游 2 项修复（EASTL 8b64146 mimalloc 16B 对齐修复 + LuisaCompute a70c2fc25 ast2xir switch/loop 不可达 merge 修复）已推送上游；全仓已切换纯 Vulkan 1.4+，xmake 全量构建、pre-pack、7 个 C++ Boost.UT、30 项 pytest（含增量着色器构建）及 RTX 5070 Ti (Vulkan 1.4.351) 实机 GPU 冒烟全部通过；并已仿照 HF 接入 SailZen PM 闭环（scripts/rbc_req.py、scripts/worker_handlers.py、.agent/skills/sailzen-pm/SKILL.md）。",
+  "current_goals": [
+    {
+      "id": "g_north_star_sparse_sdf",
+      "title": "【北极星主轴 1】高效稀疏 SDF 场景渲染、流送与动态形变/动画体系",
+      "criteria": "在纯 Vulkan 1.4+ / LuisaCompute next 上建立大规模稀疏体素 SDF 场景流送、压缩、GPU 空间查询与动态形变动画的量化基线与原型（RTX 5070 Ti 1440p 帧耗时与显存达标），成熟算法与数据结构可直接工程化移植回 HF 魔改 Godot 引擎",
+      "status": "active"
+    },
+    {
+      "id": "g_north_star_prod_renderer",
+      "title": "【北极星主轴 2】产品级 LuisaCompute Vulkan 1.4+ 渲染器与前沿科研复现底座",
+      "criteria": "持续迭代产品级可组合 Vulkan 1.4+ / XIR 渲染器架构，攻克稳定四面体 Splat、自研泥塑/瓷偶 NPR 材质与实时/离线光追混合管线，并支撑 IPC 齿轮物理、AI 动画决策、BattleSim RL 及顶会论文独立复现",
+      "status": "active"
+    }
+  ],
+  "key_milestones": [
+    {
+      "id": "m1",
+      "title": "早期引擎地基（lcpp / codegenx / lcgs / AnimComponent）",
+      "target_date": "2026-03-21",
+      "status": "done",
+      "note": "合并历史完成项 m1–m5，均已沉淀进 rbc_core / rbc_runtime"
+    },
+    {
+      "id": "m6_156c",
+      "title": "渲染管线重构与 rbcxx / LLVM 22 / Python 3.14 升级",
+      "target_date": "2026-08-24",
+      "status": "done",
+      "note": "离线路径追踪模块化、shader_variants、rbcxx 与 Python 3.14.3"
+    },
+    {
+      "id": "m10_reboot_202612",
+      "title": "M0 · 项目重启清场、LC next 纯 Vulkan 1.4+ 迁移、上游修复推送与 SailZen PM 接入",
+      "target_date": "2026-12-20",
+      "status": "done",
+      "note": "移除 Qt/ComfyUI 噪声（-36.7万行）、暂停 Electron/dsh/sikao、升级 LC next @65122a352 + EASTL @8b64146、全量构建/测试/5070Ti 实机冒烟全绿、接入 scripts/rbc_req.py 与 sailzen-pm skill"
+    },
+    {
+      "id": "m11_sparse_sdf_baseline",
+      "title": "M1 · 高效稀疏 SDF 场景渲染、流送与性能/显存量化基线（ROBO-2）",
+      "target_date": "2027-01-10",
+      "status": "planned",
+      "note": "围绕北极星主轴 1，跑通稀疏体素砖池流送与实时渲染基准，并与 HF WorldBrickField 对齐移植边界"
+    },
+    {
+      "id": "m12_prod_renderer_splat_npr",
+      "title": "M2 · 产品级渲染器 Pass 抽象与四面体 Splat / NPR + 光追 / 动态 SDF 形变原型（ROBO-3/4）",
+      "target_date": "2027-01-24",
+      "status": "planned",
+      "note": "围绕北极星主轴 2，打通稳定四面体 Splat、泥塑 NPR + 光追混合渲染及动态 SDF 形变验证"
+    },
+    {
+      "id": "m13_ipc_rl_coupling",
+      "title": "M3 · IPC 齿轮接触物理与 BattleSim RL / AI 动画实验脚手架（ROBO-5/6）",
+      "target_date": "2027-02-07",
+      "status": "planned",
+      "note": "探索 IPC 无穿透齿轮仿真与 BattleSim RL/AI 动画论文复现闭环"
+    }
+  ],
+  "aligned_decisions": [
+    {
+      "id": "d_20261220_positioning",
+      "decision": "RoboCute 重启为独立游戏 HatFactory (HF) 的前沿图形/稀疏 SDF/物理/AI 科研实验场，与 HF 共用 LuisaCompute next (Vulkan 1.4+ / XIR) 后端",
+      "rationale": "将前沿效果上限探索与 HF 生产内容噪音解耦，实验验证稳定后再工程化移植回 HF 魔改 Godot 引擎",
+      "decided_at": "2026-12-20"
+    },
+    {
+      "id": "d_20261220_cleanup_scope",
+      "decision": "彻底移除 Qt 编辑器、旧版 ComfyUI/FastAPI 节点流与死第三方库；暂停冻结 Electron 壳层与 dsh/sikao 桌面分支",
+      "rationale": "聚焦核心渲染器、基础场景/世界定义与构建/codegen 基础设施，消除历史维护噪音",
+      "decided_at": "2026-12-20"
+    },
+    {
+      "id": "d_20261220_pure_vulkan",
+      "decision": "全线升级至最新 LuisaCompute origin/next 并切换为纯 Vulkan 1.4+ (vk) 后端，关闭 DX/CUDA 默认构建",
+      "rationale": "统一利用 Vulkan 1.4+ 现代扩展（Cooperative Matrix/Vector、Descriptor Heap、LSS、SER 等），与 HF 渲染底座同源并及时向 LC/EASTL 上游反哺修复",
+      "decided_at": "2026-12-20"
+    },
+    {
+      "id": "d_20261220_north_star",
+      "decision": "将「高效稀疏 SDF 场景渲染/流送/动画」与「产品级渲染器科研迭代」确立为 RoboCute 未来双主轴北极星指标，并接入 SailZen PM（ROBO-N）",
+      "rationale": "替代原已失效的 Next Level AIGC 暂停收尾清单，确保后续每轮科研迭代都服务可量化的技术上限与 HF 落地收益",
+      "decided_at": "2026-12-20"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "q_sdf_layout_align",
+      "question": "M1 稀疏 SDF 场景流送基线优先复用 HF 的 3 级 Clipmap 砖池布局，还是在 RoboCute 先验证更通用的动态稀疏哈希/八叉树流送结构？",
+      "owner": "both",
+      "status": "open",
+      "resolution": ""
+    }
+  ],
+  "next_actions": [
+    {
+      "id": "na_robo2_sdf_baseline",
+      "title": "[ROBO-2 · P0] 建立稀疏体素 SDF 场景流送与实时渲染量化基线（RTX 5070 Ti 1440p 帧耗时与显存评测）",
+      "done": false,
+      "note": "北极星主轴 1 首要攻关项；基于现有 voxel_sdf/aabb_voxel 与纯 Vulkan 1.4+ 管线推进"
+    },
+    {
+      "id": "na_robo3_prod_renderer",
+      "title": "[ROBO-3 · P0] 梳理产品级 Vulkan 1.4+ 渲染器 Pass 抽象并跑通稳定四面体 Splat / NPR + 光追原型",
+      "done": false,
+      "note": "北极星主轴 2 首要攻关项；依托 rbc_render_plugin 与 rbcxx Strict-XIR 迭代"
+    },
+    {
+      "id": "na_robo4_sdf_deform",
+      "title": "[ROBO-4 · P1] 验证动态稀疏 SDF 局部更新与无骨骼/物理驱动形变动画原型",
+      "done": false,
+      "note": "服务 HF 泥塑/瓷偶形变上限探索，待 ROBO-2 基线落地后启动"
+    },
+    {
+      "id": "na_robo5_ipc_gear",
+      "title": "[ROBO-5 · P1] 探索 IPC 接触物理（齿轮啮合/刚柔耦合）与稀疏 SDF 碰撞查询联动原型",
+      "done": false,
+      "note": "对应 docs/design/pipeline/uipc_physics.md 路线，待渲染主线稳定后切入"
+    }
+  ],
+  "long_term_memory": [
+    {
+      "id": "mem_reboot_20261220_north_star",
+      "category": "constraint",
+      "content": "2026-12-20 正式重启并取代旧版「暂缓/干净挂起/Next Level AIGC」口径：RoboCute 定位为 HatFactory (HF) 的前沿科研实验场，北极星为「高效稀疏 SDF 场景渲染/流送/动画」与「产品级 Vulkan 1.4+ 渲染器科研迭代」。",
+      "salience": 5,
+      "source": "human",
+      "updated_at": "2026-12-20 22:15"
+    },
+    {
+      "id": "mem_reboot_20261220_arch",
+      "category": "architecture",
+      "content": "主开发分支 hf_dev（旧基线 tag archive/pre-hf-reboot-202612）；纯 Vulkan 1.4+ 后端（shader_variants=[\"vk\"]）；Qt 编辑器与 ComfyUI/FastAPI 已移除，Electron 与 dsh/sikao 冻结暂停；与 HF 共用 LuisaCompute next + XIR。",
+      "salience": 5,
+      "source": "human",
+      "updated_at": "2026-12-20 22:15"
+    },
+    {
+      "id": "mem_reboot_20261220_upstream",
+      "category": "fact",
+      "content": "拥有 LuisaGroup/LuisaCompute (next) 与 LuisaGroup/EASTL (master) 上游推送权限；2026-12-20 已推送 EASTL 8b64146 (mimalloc 16B 对齐) 与 LC a70c2fc25/65122a352 (ast2xir unreachable merge + EASTL bump)。",
+      "salience": 4,
+      "source": "human",
+      "updated_at": "2026-12-20 22:15"
+    },
+    {
+      "id": "mem_reboot_20261220_sailzen_pm",
+      "category": "architecture",
+      "content": "已仿照 HF 接入 SailZen PM：CLI scripts/rbc_req.py、Worker scripts/worker_handlers.py、技能 .agent/skills/sailzen-pm/SKILL.md、计划与白板快照 docs/meta/{roadmap-plan,board-state,project-meta}.json，单号前缀 ROBO-N。",
+      "salience": 4,
+      "source": "human",
+      "updated_at": "2026-12-20 22:15"
+    }
+  ],
+  "proactive_config": {
+    "enabled": true,
+    "checkin_interval_hours": 72,
+    "report_weekday": 6,
+    "next_morning_focus": "RoboCute 已完成 2026-12-20 重启清场、纯 Vulkan 1.4+ 迁移、上游 LC/EASTL 修复推送与 SailZen PM 接入；下一焦点为北极星双主轴启动：ROBO-2（稀疏体素 SDF 场景流送与实时渲染量化基线）与 ROBO-3（产品级渲染器 Pass 抽象与四面体 Splat / NPR + 光追原型）。",
+    "repo_patrol_enabled": true,
+    "patrol_window_start_hour": 1,
+    "patrol_window_end_hour": 4,
+    "patrol_cooldown_hours": 18,
+    "patrol_node_id": "sail",
+    "patrol_workspace_rel_path": "RoboCute",
+    "patrol_runtime": "auto",
+    "patrol_model": "",
+    "last_repo_patrol_status": "succeeded",
+    "last_repo_patrol_headline": "2026-12-20 重启完成：切至 hf_dev、纯 Vulkan 1.4+ / LC next 全量绿灯、上游双修复已推送并接入 SailZen PM",
+    "last_repo_patrol_summary": "RoboCute 已按 HF 前沿科研实验场定位完成重启：清理 Qt/ComfyUI/死代码（-36.7 万行），暂停 Electron/dsh/sikao；升级 LuisaCompute next 至 65122a352 并推送 EASTL 8b64146 与 ast2xir a70c2fc25 修复至上游；纯 Vulkan 1.4+ 全量构建、7 个 C++ Boost.UT、30 项 pytest 与 RTX 5070 Ti GPU 冒烟全绿；完成 Roadmap.md 重写与 SailZen PM（ROBO-N、5 个科研长期主题、2 项门禁与对齐白板）同步。",
+    "last_repo_patrol_artifacts": [
+      {
+        "title": "RoboCute Roadmap (2026-12 重启版)",
+        "summary": "确立「高效稀疏 SDF 场景渲染/流送/动画」与「产品级 Vulkan 1.4+ 渲染器科研迭代」双北极星主轴与 M0–M3 路线。",
+        "doc_type": "roadmap",
+        "updated_at": "2026-12-20",
+        "repo_rel_path": "docs/dev/Roadmap.md"
+      },
+      {
+        "title": "SailZen PM 接入与声明式计划",
+        "summary": "scripts/rbc_req.py、scripts/worker_handlers.py、.agent/skills/sailzen-pm/SKILL.md 与 docs/meta/*.json。",
+        "doc_type": "spec",
+        "updated_at": "2026-12-20",
+        "repo_rel_path": "docs/sailzen-integration.md"
+      }
+    ],
+    "last_repo_patrol_discrepancies": []
+  },
+  "change_note": "2026-12-20 全面清场重写白板：移除旧版 Next Level AIGC / dsh / sikao / 暂停收尾 TODO，同步 hf_dev 重启基线、上游 LC/EASTL 修复与高效稀疏 SDF + 产品级渲染器北极星指标",
+  "updated_by": "ai"
+}

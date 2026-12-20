@@ -65,6 +65,8 @@ nav:
       - Scene Management: user-guide/scene-management.md
       - Animation: user-guide/animation.md
   - Development:
+      - Roadmap: dev/Roadmap.md
+      - SailZen PM: sailzen-integration.md
       - Developer Guide: DeveloperGuide.md
       - Architecture: design/Architecture.md
       - Shader Variants: design/shader-variants.md

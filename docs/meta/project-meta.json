@@ -1,0 +1,42 @@
+{
+  "affair": {
+    "title": "RoboCute",
+    "description": "独立游戏 HatFactory (HF) 的前沿图形、稀疏 SDF、物理与 AI 科研实验场（LuisaCompute next / Vulkan 1.4+ / XIR），北极星指标聚焦高效稀疏 SDF 场景渲染/流送/动画与产品级渲染器持续科研迭代，验证成熟后移植回 HF 魔改 Godot 引擎。"
+  },
+  "workbench": {
+    "slug": "robocute",
+    "issue_prefix": "ROBO",
+    "archetype": "research",
+    "vault_namespace": "project.robocute",
+    "repo_hints": [
+      "RoboCute",
+      "LuisaCompute"
+    ],
+    "research_charter": {
+      "research_question": "如何在 LuisaCompute (next / Vulkan 1.4+ / Strict-XIR) 底座上构建高效稀疏 SDF 场景渲染/流送/动态动画与产品级渲染器架构，并探索四面体 Splat、自研 NPR、光追、IPC 接触物理及 AI/RL 动画上限，使其成熟方案可工程化移植回 HatFactory (HF) 魔改 Godot 引擎？",
+      "scope": "覆盖 RoboCute 精简核心（rbc_core/rbc_runtime/rbc_render_plugin/rbc_shader/rbcxx/Python 绑定）与共享上游 LuisaCompute next 纯 Vulkan 1.4+ 后端；明确不包含已移除的 Qt 编辑器、旧版 ComfyUI/FastAPI 节点流，Electron/dsh/sikao 桌面壳层保持暂停冻结。",
+      "current_phase": "M0 已完成（2026-12-20 重启清场 + LC next 纯 Vulkan 1.4+ 全绿 + SailZen PM 接入）→ 进入 M1 稀疏 SDF 场景与产品级渲染器基线建设",
+      "collaborators": [
+        "sail (杭州 · 9950X3D + RTX 5070 Ti 16G · 主研发与 Vulkan 1.4+ 实机基准)",
+        "sail-ldl (老家 · 13900KF + RTX 4090 24G · 重型 RL/AI 动画与批量渲染实验)"
+      ],
+      "core_metrics": [
+        "sparse_sdf_1440p_frame_ms_p99",
+        "sparse_sdf_vram_mb_and_streaming_gbps",
+        "tet_splat_and_npr_raytrace_frame_ms",
+        "ipc_gear_sim_step_ms_zero_penetration",
+        "portability_to_hf_godot_readiness"
+      ],
+      "deliverables": [
+        "稀疏体素 SDF 场景流送、压缩与实时渲染量化基准（可移植回 HF Godot）",
+        "产品级 Vulkan 1.4+ 可组合渲染器架构 + 稳定四面体 Splat / NPR + 光追实验原型",
+        "IPC 齿轮/刚柔体接触物理与动态 SDF 形变耦合原型",
+        "BattleSim 强化学习与 AI 动画/前沿论文复现实验脚手架"
+      ],
+      "open_questions": [
+        "M1 稀疏 SDF 场景基准的首选数据结构路线（Brick Clipmap vs 多级稀疏八叉树/OpenVDB 风格块池）及与 HF 现有 WorldBrickField 的对齐方式",
+        "四面体 Splat 渲染与稀疏 SDF 场的混合深度/阴影耦合策略"
+      ]
+    }
+  }
+}

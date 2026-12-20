@@ -23,6 +23,8 @@ RoboCute 是独立游戏 **《帽子工厂》（HatFactory / HF）** 的前沿�
 
 ## 文档导航
 
+- [路线图与北极星指标](dev/Roadmap.md)
+- [SailZen PM 接入指南](sailzen-integration.md)
 - [构建与验证指南](BUILD.md)
 - [架构总览](design/Architecture.md)
 - [着色器变体系统](design/shader-variants.md)

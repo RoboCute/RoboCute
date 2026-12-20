@@ -18,7 +18,7 @@
 
 ## Build & Verification Workflow
 
-Refer to the `build` skill (`.agent/skills/build/SKILL.md`) and `maintain-project` skill (`.agent/skills/maintain-project/SKILL.md`) for details.
+Refer to the `build` skill (`.agent/skills/build/SKILL.md`), `maintain-project` skill (`.agent/skills/maintain-project/SKILL.md`), and `sailzen-pm` skill (`.agent/skills/sailzen-pm/SKILL.md`) for details.
 
 ```powershell
 # 1. Sync Python environment
@@ -40,3 +40,16 @@ uv run pre-pack releasedbg
 # 6. Verify tests
 uv run pytest
 ```
+
+## SailZen PM & North Star Workflow
+
+- **North Star**: Efficient sparse SDF scene rendering/streaming/animation + production-grade LuisaCompute Vulkan 1.4+ / XIR renderer R&D (see `docs/dev/Roadmap.md` and `docs/sailzen-integration.md`).
+- **SailZen Studio & Alignment Board (`slug = robocute`, prefix `ROBO`)**:
+  ```powershell
+  uv run python scripts/rbc_req.py list --status all
+  uv run python scripts/rbc_req.py tracks
+  uv run python scripts/rbc_req.py fetch ROBO-2 --write
+  uv run python scripts/rbc_req.py board show
+  uv run python scripts/rbc_req.py sync-plan docs/meta/roadmap-plan.json --update-existing
+  uv run python scripts/rbc_req.py readiness
+  ```
