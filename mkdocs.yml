@@ -66,6 +66,7 @@ nav:
       - Animation: user-guide/animation.md
   - Development:
       - Roadmap: dev/Roadmap.md
+      - SIGGRAPH 2025-2026 Survey: dev/siggraph-2025-2026-sdf-survey.md
       - SailZen PM: sailzen-integration.md
       - Developer Guide: DeveloperGuide.md
       - Architecture: design/Architecture.md

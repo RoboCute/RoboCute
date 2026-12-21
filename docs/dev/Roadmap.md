@@ -2,7 +2,8 @@
 
 **最后更新**: 2026-12-20  
 **当前分支**: `hf_dev`（旧版重启前基线已归档为 tag `archive/pre-hf-reboot-202612`）  
-**云端项目管理**: SailZen Studio (`slug = robocute`, 前缀 `ROBO`) · 接入指南见 [sailzen-integration.md](../sailzen-integration.md)
+**云端项目管理**: SailZen Studio (`slug = robocute`, 前缀 `ROBO`) · 接入指南见 [sailzen-integration.md](../sailzen-integration.md)  
+**前沿论文调研池**: [SIGGRAPH 2025–2026 全景调研与 PhaseTree 复现报告](siggraph-2025-2026-sdf-survey.md)（覆盖 `sparse-sdf-scene` / `prod-vk-renderer` / `physics-ipc-sim` / `ai-anim-battlesim-rl` 五大方向，供各主轴复用）
 
 ---
 
