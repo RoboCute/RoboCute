@@ -1,0 +1,158 @@
+{
+  "title": "OGC (SIGGRAPH 2025) + Planar-DAT (SIGGRAPH 2026) x PhaseTree (SIGGRAPH 2026) Mutual-Query Verification",
+  "backend": "RoboCute LuisaCompute Vulkan 1.4+ (Strict-XIR)",
+  "timestamp": "2026-12-23T00:01:26",
+  "gpu": {
+    "host": "sail",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "vram": "16303 MiB",
+    "driver": "617.14"
+  },
+  "exp1_solver_ablation": {
+    "Naive Penalty": {
+      "total_env_pen_events": 425,
+      "max_env_pen_mm": 7.37,
+      "total_dyn_pen_events": 370,
+      "max_dyn_pen_mm": 125.46,
+      "mean_contact_slide_speed_m_s": 1.157,
+      "clay1_final_x": -2.437,
+      "clay2_final_x": -2.066,
+      "sim_p50_ms": 3.854,
+      "render_ms": 1314.18,
+      "phasebrick_build_ms": 8.382
+    },
+    "Global-CCD Scale": {
+      "total_env_pen_events": 814,
+      "max_env_pen_mm": 108.8,
+      "total_dyn_pen_events": 0,
+      "max_dyn_pen_mm": 0.0,
+      "mean_contact_slide_speed_m_s": 0.215,
+      "clay1_final_x": -2.019,
+      "clay2_final_x": -0.2,
+      "sim_p50_ms": 3.834,
+      "render_ms": 7.67,
+      "phasebrick_build_ms": 5.823
+    },
+    "OGC Isotropic": {
+      "total_env_pen_events": 600,
+      "max_env_pen_mm": 86.46,
+      "total_dyn_pen_events": 0,
+      "max_dyn_pen_mm": 0.0,
+      "mean_contact_slide_speed_m_s": 0.648,
+      "clay1_final_x": -1.298,
+      "clay2_final_x": -0.21,
+      "sim_p50_ms": 3.869,
+      "render_ms": 7.91,
+      "phasebrick_build_ms": 5.483
+    },
+    "OGC + Planar-DAT": {
+      "total_env_pen_events": 0,
+      "max_env_pen_mm": 0.0,
+      "total_dyn_pen_events": 0,
+      "max_dyn_pen_mm": 0.0,
+      "mean_contact_slide_speed_m_s": 0.732,
+      "clay1_final_x": -1.385,
+      "clay2_final_x": -0.778,
+      "sim_p50_ms": 5.591,
+      "render_ms": 7.43,
+      "phasebrick_build_ms": 5.491
+    }
+  },
+  "exp2_skeletal_free_animation": {
+    "total_pen_events_160frames": 0,
+    "rest_span_z_m": 0.466,
+    "squeezed_arch_span_z_m": 0.352,
+    "elastic_compression_pct": 24.6,
+    "final_puppet_wetness": 0.375,
+    "hat_final_centroid": [
+      -1.78,
+      1.281,
+      -0.34
+    ],
+    "persistent_footprints_stamped": 13,
+    "sim_p50_ms": 3.133,
+    "render_p50_ms": 1.55
+  },
+  "exp3_mud_water_kiln_coupling": {
+    "total_pen_events_180frames": 0,
+    "peak_wetness_in_water": 0.663,
+    "final_firing_in_kiln": 0.772,
+    "persistent_mud_stamps_emitted": 64,
+    "dirty_rebake_calls": 30,
+    "dirty_rebake_median_ms": 0.365,
+    "dirty_rebake_mean_bricks": 59.3,
+    "mid_mud_centroid_y": 0.765
+  },
+  "exp4_lacquer_peel_hat_knock": {
+    "total_pen_events_110frames": 0,
+    "hat_knock_displacement_x_m": 0.048,
+    "hat_final_y_m": 2.001,
+    "lacquer_shell_broken_edges": 13,
+    "paint_stamps_transferred": 0
+  },
+  "exp5_bonus_live_clay_bridge": {
+    "unfired_wet_bridge": {
+      "total_pen_events_120frames": 0,
+      "bridge_min_y_m": 0.334,
+      "bridge_sag_m": 0.946,
+      "boulder_final_x_m": 0.072,
+      "boulder_final_y_m": 1.016,
+      "bridge_mean_firing": 0.224,
+      "crossed_to_right_cliff": false
+    },
+    "kiln_fired_bridge": {
+      "total_pen_events_120frames": 0,
+      "bridge_min_y_m": 1.126,
+      "bridge_sag_m": 0.154,
+      "boulder_final_x_m": -0.373,
+      "boulder_final_y_m": 1.863,
+      "bridge_mean_firing": 0.958,
+      "crossed_to_right_cliff": false
+    }
+  },
+  "libuipc_bridge_spec": {
+    "bridge_protocol": "RoboCute Vulkan 1.4+ Sparse PhaseBrick <-> libuipc CUDA External Memory (CUDAExternalExt / interop_copy)",
+    "shared_phasebrick_buffers": {
+      "top_grid_u32": {
+        "shape": [
+          24,
+          16,
+          24
+        ],
+        "bytes": 36864
+      },
+      "coarse_sdf_f32": {
+        "shape": [
+          24,
+          16,
+          24
+        ],
+        "bytes": 36864
+      },
+      "brick_pool_u32x2": {
+        "allocated_bricks": 3122,
+        "bytes_per_voxel": 8,
+        "format": "word0=snorm16(d0)|snorm16(d1), word1=u8(m0)|u8(m1)|u8(prox_water)|u8(prox_ember)"
+      }
+    },
+    "ipc_contact_alignment": {
+      "barrier_form": "C^2 IPC log-barrier b(d; d_hat) = -kappa*(d-d_hat)^2*ln(d/d_hat)",
+      "friction_form": "C^1 mollified Coulomb friction f1(u; eps_v)",
+      "trust_region": "OGC (SIGGRAPH 2025) + Planar-DAT (SIGGRAPH 2026) half-space truncation",
+      "suggested_uipc_constitutions": [
+        "AffineBody (ABD) for rigid ceramic hats & meshing brass gear trains",
+        "NeoHookean / Co-rotational FEM for high-stiffness clay & pottery wheel sculpting",
+        "Codimensional Shell / DiscreteShell for peeling thick gloss lacquer & silk scarves",
+        "Custom PhaseBrickSDFCollider (read-only zero-copy VkBuffer -> CUdeviceptr via interop_copy)"
+      ]
+    },
+    "scene_summary": {
+      "world_id": 0,
+      "num_verts": 27,
+      "num_edges": 158,
+      "num_bodies": 1,
+      "num_colors_vbd": 8,
+      "num_kinematic_gears": 0
+    }
+  }
+}
