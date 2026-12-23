@@ -115,10 +115,11 @@ inline float sd_single_gear(float3 p, float4 pose, float4 geom, float4 axis_info
     float tooth_depth = axis_info.w;
 
     float3 q = p - pose.xyz;
-    // Map local coordinates so gear axis is always local Y
+    // Map local coordinates so gear axis is local Y and theta = atan2(loc.z, loc.x) follows
+    // the exact right-hand rule matching surf_vel = cross(axis * omega, q)!
     float3 loc = (abs(axis_info.z) > 0.5f)
-        ? float3(q.x, q.z, -q.y)
-        : ((abs(axis_info.x) > 0.5f) ? float3(q.z, q.x, q.y) : q);
+        ? float3(q.x, q.z, q.y)
+        : ((abs(axis_info.x) > 0.5f) ? float3(q.y, q.x, q.z) : float3(q.x, q.y, -q.z));
 
     float r = length(loc.xz);
     float theta = atan2(loc.z, loc.x) - angle;

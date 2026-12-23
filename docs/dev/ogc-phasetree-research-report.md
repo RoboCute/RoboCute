@@ -63,20 +63,25 @@ flowchart LR
 
 全部测试与渲染均由 [ogc_phasetree_experiments.py](../../samples/ogc_phasetree_experiments.py) 与 [test_ogc_phasetree.py](../../test/test_ogc_phasetree.py)（**3/3 Pytest 1.88s 全绿**）在独立 side-workspace 实机产出。
 
-### 实验 1：旋转黄铜齿轮 × 青瓷碗 四路求解器消融（90 帧 × 4 子步）
+### 实验 1：旋转 10 齿黄铜齿轮 × 瓷坡 × 青瓷斗笠碗 四路求解器消融（150 帧 × 4 子步）
+
+- **同步四路对比动图（2×2 实时对照）**：[anim_exp1_ablation_4way.gif](images/ogc_phasetree/anim_exp1_ablation_4way.gif)
+- **双栏玩法实机动图（PBR × 实时 OGC 接触压力热力图）**：[anim_exp1_gear_gameplay_hero.gif](images/ogc_phasetree/anim_exp1_gear_gameplay_hero.gif)
+
+![Exp 1 Planar-DAT Gear Conveyance Filmstrip](images/ogc_phasetree/exp1_planar_dat_gear_filmstrip.png)
 
 ![Exp 1 Solver Ablation](images/ogc_phasetree/exp1_ablation_gear_bowl.png)
 
 ![Exp 1 Contact Pressure Heatmap](images/ogc_phasetree/exp1_contact_pressure_heatmap.png)
 
-| 求解模式（同初值 / 旋转 10 齿黄铜齿轮 + 瓷坡 + 青瓷斗笠碗） | 环境穿透事件数 | 最大环境穿透 (mm) | 动-动穿透事件数 | 最大动-动穿透 (mm) | 接触态平均切向滑速 (m/s) | 相对 Global-CCD 滑速 | 单帧物理 P50 (ms) | 单帧渲染 (ms) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Naive Penalty**（无信赖域罚函数） | 425 | 7.37 | 370 | **125.46** *(穿坡砸地!)* | 1.157 | — | 3.85 | — |
-| **Global-CCD Scale**（全局标量步长缩放） | 814 | 108.80 *(扫齿)* | 0 | 0.00 | **0.215** *(全局锁死)* | 1.00× | 3.83 | 7.67 |
-| **OGC Isotropic**（逐顶点各向同性球信赖域） | 600 | 86.46 *(扫齿)* | 0 | 0.00 | 0.648 | 3.01× | 3.87 | 7.91 |
-| **OGC + Planar-DAT × PhaseTree（本文）** | **0** | **0.00** | **0** | **0.00** | **0.732** | **3.40×** | **5.59** | **7.43** |
+| 求解模式（同初值 / 顺时针旋转 10 齿黄铜齿轮 + 瓷坡 + 青瓷碗与斗笠） | 环境穿透事件数 | 最大环境穿透 (mm) | 动-动穿透事件数 | 最大动-动穿透 (mm) | 接触态平均滑速 (m/s) | 泥块 1/2 终态 X (m) | 单帧物理 P50 (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Naive Penalty**（无信赖域罚函数） | 528 | 45.35 | 564 | **119.52** *(穿模互穿!)* | 0.942 | `+1.64 / +2.04` | 3.69 |
+| **Global-CCD Scale**（全局标量步长缩放） | 489 | 80.43 *(被齿切入)* | 0 | 0.00 | **0.367** *(泥块 1 卡坡)* | **`-1.17` / `+1.64`** | 3.91 |
+| **OGC Isotropic**（逐顶点各向同性球信赖域） | 236 | 90.28 *(被快齿切入)* | 0 | 0.00 | 0.688 | `+1.51 / +0.94` | 3.68 |
+| **OGC + Planar-DAT × PhaseTree（本文）** | **0** | **0.00** | **0** | **0.00** | **0.630** | **`+1.44 / +2.01`（双块无穿透入碗！）** | **5.48** |
 
-> **关键发现**：`Naive Penalty` 在高速接触下瞬间穿透瓷坡达 **125.5 mm**；`Global-CCD` 因单一紧接触点锁死全局步长，滑速跌至 `0.215 m/s`；**`OGC + Planar-DAT × PhaseTree`** 成为唯一达成 **环境 0 穿透 + 动-动 0 穿透（0.00 mm）** 的方案，同时切向滑移速度达 `Global-CCD` 的 **3.40×**、比 `OGC Isotropic` 再快 **13%**！接触压力热力图清晰标出软泥被瓷坡棱边与黄铜齿尖夹持时的精准法向应力区。
+> **关键发现**：修正右手系齿轮旋向与切向摩擦同步后，两团活泥从左侧青瓷滑道顺滑落入 10 齿黄铜齿轮齿谷，被齿轮顺时针托举越顶并精准抛入右侧青瓷碗叠落在青瓷斗笠上。**`OGC + Planar-DAT × PhaseTree`** 是唯一全程达成 **环境 0 穿透 + 动-动 0 穿透（`0.00 mm`）** 且两块活泥均完整传送入碗的方案；而 `Global-CCD` 将泥块 1 卡死在瓷坡出口（`x = -1.17 m`）并被快齿切入 `80.4 mm`，`Naive Penalty` 发生 `1,092` 次穿透（最大 `119.5 mm` 动-动互穿）。
 
 ---
 

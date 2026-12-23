@@ -1,7 +1,7 @@
 {
   "title": "OGC (SIGGRAPH 2025) + Planar-DAT (SIGGRAPH 2026) x PhaseTree (SIGGRAPH 2026) Mutual-Query Verification",
   "backend": "RoboCute LuisaCompute Vulkan 1.4+ (Strict-XIR)",
-  "timestamp": "2026-12-23T00:01:26",
+  "timestamp": "2026-12-23T11:35:37",
   "gpu": {
     "host": "sail",
     "name": "NVIDIA GeForce RTX 5070 Ti",
@@ -10,52 +10,72 @@
   },
   "exp1_solver_ablation": {
     "Naive Penalty": {
-      "total_env_pen_events": 425,
-      "max_env_pen_mm": 7.37,
-      "total_dyn_pen_events": 370,
-      "max_dyn_pen_mm": 125.46,
-      "mean_contact_slide_speed_m_s": 1.157,
-      "clay1_final_x": -2.437,
-      "clay2_final_x": -2.066,
-      "sim_p50_ms": 3.854,
-      "render_ms": 1314.18,
-      "phasebrick_build_ms": 8.382
+      "total_env_pen_events": 528,
+      "max_env_pen_mm": 45.35,
+      "total_dyn_pen_events": 564,
+      "max_dyn_pen_mm": 119.52,
+      "mean_contact_slide_speed_m_s": 0.942,
+      "clay1_final_x": 1.641,
+      "clay2_final_x": 2.043,
+      "hat_final_centroid": [
+        1.14,
+        0.139,
+        -0.062
+      ],
+      "sim_p50_ms": 3.689,
+      "render_ms": 2.34,
+      "phasebrick_build_ms": 7.913
     },
     "Global-CCD Scale": {
-      "total_env_pen_events": 814,
-      "max_env_pen_mm": 108.8,
+      "total_env_pen_events": 489,
+      "max_env_pen_mm": 80.43,
       "total_dyn_pen_events": 0,
       "max_dyn_pen_mm": 0.0,
-      "mean_contact_slide_speed_m_s": 0.215,
-      "clay1_final_x": -2.019,
-      "clay2_final_x": -0.2,
-      "sim_p50_ms": 3.834,
-      "render_ms": 7.67,
-      "phasebrick_build_ms": 5.823
+      "mean_contact_slide_speed_m_s": 0.367,
+      "clay1_final_x": -1.174,
+      "clay2_final_x": 1.645,
+      "hat_final_centroid": [
+        1.258,
+        0.181,
+        -0.002
+      ],
+      "sim_p50_ms": 3.907,
+      "render_ms": 1.97,
+      "phasebrick_build_ms": 5.718
     },
     "OGC Isotropic": {
-      "total_env_pen_events": 600,
-      "max_env_pen_mm": 86.46,
+      "total_env_pen_events": 236,
+      "max_env_pen_mm": 90.28,
       "total_dyn_pen_events": 0,
       "max_dyn_pen_mm": 0.0,
-      "mean_contact_slide_speed_m_s": 0.648,
-      "clay1_final_x": -1.298,
-      "clay2_final_x": -0.21,
-      "sim_p50_ms": 3.869,
-      "render_ms": 7.91,
-      "phasebrick_build_ms": 5.483
+      "mean_contact_slide_speed_m_s": 0.688,
+      "clay1_final_x": 1.513,
+      "clay2_final_x": 0.942,
+      "hat_final_centroid": [
+        1.272,
+        0.131,
+        0.004
+      ],
+      "sim_p50_ms": 3.683,
+      "render_ms": 2.29,
+      "phasebrick_build_ms": 5.626
     },
     "OGC + Planar-DAT": {
       "total_env_pen_events": 0,
       "max_env_pen_mm": 0.0,
       "total_dyn_pen_events": 0,
       "max_dyn_pen_mm": 0.0,
-      "mean_contact_slide_speed_m_s": 0.732,
-      "clay1_final_x": -1.385,
-      "clay2_final_x": -0.778,
-      "sim_p50_ms": 5.591,
-      "render_ms": 7.43,
-      "phasebrick_build_ms": 5.491
+      "mean_contact_slide_speed_m_s": 0.63,
+      "clay1_final_x": 1.444,
+      "clay2_final_x": 2.009,
+      "hat_final_centroid": [
+        1.259,
+        0.163,
+        -0.004
+      ],
+      "sim_p50_ms": 5.48,
+      "render_ms": 2.72,
+      "phasebrick_build_ms": 5.864
     }
   },
   "exp2_skeletal_free_animation": {
@@ -70,7 +90,7 @@
       -0.34
     ],
     "persistent_footprints_stamped": 13,
-    "sim_p50_ms": 3.133,
+    "sim_p50_ms": 3.181,
     "render_p50_ms": 1.55
   },
   "exp3_mud_water_kiln_coupling": {
@@ -79,7 +99,7 @@
     "final_firing_in_kiln": 0.772,
     "persistent_mud_stamps_emitted": 64,
     "dirty_rebake_calls": 30,
-    "dirty_rebake_median_ms": 0.365,
+    "dirty_rebake_median_ms": 0.328,
     "dirty_rebake_mean_bricks": 59.3,
     "mid_mud_centroid_y": 0.765
   },

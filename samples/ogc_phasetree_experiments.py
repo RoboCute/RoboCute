@@ -98,13 +98,13 @@ def save_gif(frames: list[np.ndarray], path: Path, fps: int = 12) -> None:
     )
 
 
-def make_grid(
+def make_labeled_frame(
     panels: list[tuple[str, np.ndarray]],
     cols: int,
-    out_path: Path,
-    pad: int = 8,
-    header_h: int = 28,
-) -> None:
+    pad: int = 6,
+    header_h: int = 24,
+) -> np.ndarray:
+    """Compose a labeled multi-panel RGB numpy frame (for grids and animated comparison GIFs)."""
     h, w, _ = panels[0][1].shape
     rows = math.ceil(len(panels) / cols)
     canvas = Image.new("RGB", (cols * w + (cols + 1) * pad, rows * (h + header_h) + (rows + 1) * pad), (22, 22, 26))
@@ -114,10 +114,20 @@ def make_grid(
         x0 = pad + c * (w + pad)
         y0 = pad + r * (h + header_h + pad)
         draw.rectangle([x0, y0, x0 + w, y0 + header_h], fill=(38, 40, 48))
-        draw.text((x0 + 8, y0 + 7), label, fill=(238, 242, 248))
+        draw.text((x0 + 8, y0 + 5), label, fill=(238, 242, 248))
         canvas.paste(Image.fromarray(to_u8(rgb), mode="RGB"), (x0, y0 + header_h))
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out_path)
+    return np.asarray(canvas, dtype=np.float32) / 255.0
+
+
+def make_grid(
+    panels: list[tuple[str, np.ndarray]],
+    cols: int,
+    out_path: Path,
+    pad: int = 8,
+    header_h: int = 28,
+) -> None:
+    frame = make_labeled_frame(panels, cols=cols, pad=pad, header_h=header_h)
+    save_png(frame, out_path)
 
 
 # =============================================================================
@@ -125,47 +135,56 @@ def make_grid(
 # =============================================================================
 
 def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]:
-    print("\n[Exp 1] 4-Way OGC x PhaseTree Solver Ablation (Spinning Brass Gear + Porcelain Bowl)...")
+    print("\n[Exp 1] 4-Way OGC x PhaseTree Solver Ablation (Spinning 10-Tooth Brass Gear + Porcelain Bowl)...")
     ablation_results: dict[str, dict[str, float | int]] = {}
     panels: list[tuple[str, np.ndarray]] = []
-    cam_pos = (0.3, 3.8, 7.6)
-    cam_target = (-0.1, 0.85, 0.0)
+    cam_pos = (0.35, 3.85, 7.65)
+    cam_target = (-0.05, 0.90, 0.0)
+
+    # Record synchronized animation frames for 2x2 4-way comparison GIF + 2-panel gameplay hero GIF!
+    n_frames = 150
+    gif_stride = 3
+    gif_w, gif_h = 440, 248
+    mode_gif_frames: dict[int, list[tuple[str, np.ndarray]]] = {}
+    planar_hero_frames: list[np.ndarray] = []
+    planar_filmstrip: list[tuple[str, np.ndarray]] = []
 
     for mode in (SOLVER_NAIVE_PENALTY, SOLVER_GLOBAL_CCD, SOLVER_OGC_ISOTROPIC, SOLVER_OGC_PLANAR_DAT):
         b = OgcSceneBuilder()
-        # Rotating vertical toothed brass gear catching falling clay blobs and flinging them into the porcelain bowl!
+        # Rotating vertical 10-tooth brass gear: angular_vel = -2.4 rad/s (CLOCKWISE!)
+        # Scoops clay off the left porcelain chute, rides over the top, and tosses it into the right porcelain bowl!
         b.add_gear(KinematicGearSpec(
             center=(-0.45, 0.85, 0.0),
             major_r=0.92,
             half_thickness=0.38,
             tooth_count=10.0,
-            angular_vel=-2.3,  # rotates clockwise -> carries clay from left ramp into right porcelain bowl!
+            angular_vel=-2.4,
             axis=(0.0, 0.0, 1.0),
             tooth_depth=0.22,
         ))
-        # Soft clay cube #1 sliding down left chute onto the spinning gear teeth!
+        # Soft clay blob #1 sliding down left porcelain chute right onto the spinning gear teeth!
         clay1 = b.add_clay_blob(
             center=(-2.35, 2.75, 0.0),
             nx=3, ny=3, nz=3,
             spacing=0.23,
             rad=0.118,
             stiffness=420.0,
-            vel=(1.9, -0.3, 0.0),
+            vel=(2.2, -0.3, 0.0),
             wetness=0.25,
         )
-        # Soft clay cube #2 dropping directly onto the top of the spinning gear!
+        # Soft clay blob #2 dropping directly onto the top teeth of the clockwise brass gear -> tossed into bowl!
         clay2 = b.add_clay_blob(
-            center=(-0.35, 2.65, 0.0),
+            center=(-0.42, 2.60, 0.0),
             nx=3, ny=2, nz=3,
             spacing=0.23,
             rad=0.118,
             stiffness=380.0,
             phase_id=HF_PHASE_CLAY,
-            vel=(0.45, -1.6, 0.0),
-            wetness=0.40,
+            vel=(0.55, -1.4, 0.0),
+            wetness=0.45,
         )
-        # Stiff porcelain hat resting inside the right catch bowl (tests dynamic-dynamic contact!)
-        b.add_porcelain_douli_hat(center=(1.25, 0.45, 0.0), brim_radius=0.58, crown_height=0.30, n_ring=8)
+        # Stiff celadon porcelain Douli hat resting inside the right catch bowl (tests dynamic-dynamic bounce!)
+        hat = b.add_porcelain_douli_hat(center=(1.25, 0.45, 0.0), brim_radius=0.58, crown_height=0.30, n_ring=8)
 
         world = OgcPhaseTreeWorld(world_id=0, builder=b, top_dim=(28, 20, 24))
 
@@ -175,9 +194,10 @@ def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]
         max_dyn_pen_mm = 0.0
         slide_speeds: list[float] = []
         sim_times: list[float] = []
+        cur_gif: list[tuple[str, np.ndarray]] = []
+        name = SOLVER_NAMES[mode]
 
-        n_frames = 90
-        for _f in range(n_frames):
+        for f in range(n_frames):
             st = world.step(
                 dt=1.0 / 60.0,
                 substeps=4,
@@ -196,12 +216,41 @@ def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]
                 slide_speeds.append(st["mean_slide_speed"])
             sim_times.append(st["sim_ms"])
 
+            if f % gif_stride == 0:
+                rgb_g, _ = world.render(gif_w, gif_h, cam_pos, cam_target, fov_deg=36.0, viz_mode=0)
+                cur_pen = total_env_pen + total_dyn_pen
+                cur_max = max(max_env_pen_mm, max_dyn_pen_mm)
+                lbl = f"{name} | F{f:03d} | pen={cur_pen} (max {cur_max:.1f}mm)"
+                cur_gif.append((lbl, rgb_g))
+
+                if mode == SOLVER_OGC_PLANAR_DAT:
+                    rgb_h, _ = world.render(gif_w, gif_h, cam_pos, cam_target, fov_deg=36.0, viz_mode=1)
+                    hero_f = make_labeled_frame(
+                        [
+                            (f"OGC + Planar-DAT x PhaseTree | F{f:03d} | 0.0mm Pen", rgb_g),
+                            (f"Live OGC Contact Pressure Heatmap | slide={st['mean_slide_speed']:.2f}m/s", rgb_h),
+                        ],
+                        cols=2,
+                        pad=6,
+                        header_h=24,
+                    )
+                    planar_hero_frames.append(hero_f)
+
+            if mode == SOLVER_OGC_PLANAR_DAT and f in (12, 42, 72, 102, 126, 149):
+                rgb_k, _ = world.render(w, h, cam_pos, cam_target, fov_deg=36.0, viz_mode=0)
+                c1k = world.read_body_centroid_and_state(clay1)["centroid"]
+                c2k = world.read_body_centroid_and_state(clay2)["centroid"]
+                planar_filmstrip.append(
+                    (f"F{f:03d} | 0.0mm Pen | clay1_x={c1k[0]:+.2f}m, clay2_x={c2k[0]:+.2f}m", rgb_k)
+                )
+
+        mode_gif_frames[mode] = cur_gif
         c1 = world.read_body_centroid_and_state(clay1)
         c2 = world.read_body_centroid_and_state(clay2)
+        h_st = world.read_body_centroid_and_state(hat)
         rgb, render_ms = world.render(w, h, cam_pos, cam_target, fov_deg=36.0, viz_mode=0)
         mean_slide = float(np.mean(slide_speeds)) if slide_speeds else 0.0
         p50_sim = float(np.median(sim_times))
-        name = SOLVER_NAMES[mode]
         ablation_results[name] = {
             "total_env_pen_events": total_env_pen,
             "max_env_pen_mm": round(max_env_pen_mm, 3),
@@ -210,6 +259,7 @@ def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]
             "mean_contact_slide_speed_m_s": round(mean_slide, 3),
             "clay1_final_x": round(c1["centroid"][0], 3),
             "clay2_final_x": round(c2["centroid"][0], 3),
+            "hat_final_centroid": [round(x, 3) for x in h_st["centroid"]],
             "sim_p50_ms": round(p50_sim, 3),
             "render_ms": round(render_ms, 2),
             "phasebrick_build_ms": world.build_info["total_build_ms"],
@@ -217,7 +267,7 @@ def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]
         print(
             f"  {name:<18} | env_pen={total_env_pen:4d} (max={max_env_pen_mm:6.2f}mm) | "
             f"dyn_pen={total_dyn_pen:3d} (max={max_dyn_pen_mm:5.2f}mm) | "
-            f"slide={mean_slide:.3f} m/s | clay1_x={c1['centroid'][0]:+.2f} | sim={p50_sim:.2f}ms"
+            f"slide={mean_slide:.3f} m/s | clay1_x={c1['centroid'][0]:+.2f} | clay2_x={c2['centroid'][0]:+.2f} | sim={p50_sim:.2f}ms"
         )
         panels.append(
             (
@@ -226,12 +276,26 @@ def run_exp1_solver_ablation(out_dir: Path, w: int, h: int) -> dict[str, object]
             )
         )
 
-        # Also capture OGC Contact Pressure heatmap for Planar-DAT!
         if mode == SOLVER_OGC_PLANAR_DAT:
             rgb_heat, _ = world.render(w, h, cam_pos, cam_target, fov_deg=36.0, viz_mode=1)
             save_png(rgb, out_dir / "hero_exp1_gear_bowl_planar_dat.png")
             save_png(rgb_heat, out_dir / "exp1_contact_pressure_heatmap.png")
 
+    # Compose synchronized 2x2 4-way animated GIF!
+    n_gif = len(mode_gif_frames[SOLVER_OGC_PLANAR_DAT])
+    combined_4way: list[np.ndarray] = []
+    for gi in range(n_gif):
+        frame_panels = [
+            mode_gif_frames[SOLVER_NAIVE_PENALTY][gi],
+            mode_gif_frames[SOLVER_GLOBAL_CCD][gi],
+            mode_gif_frames[SOLVER_OGC_ISOTROPIC][gi],
+            mode_gif_frames[SOLVER_OGC_PLANAR_DAT][gi],
+        ]
+        combined_4way.append(make_labeled_frame(frame_panels, cols=2, pad=6, header_h=24))
+
+    save_gif(combined_4way, out_dir / "anim_exp1_ablation_4way.gif", fps=15)
+    save_gif(planar_hero_frames, out_dir / "anim_exp1_gear_gameplay_hero.gif", fps=15)
+    make_grid(planar_filmstrip, cols=3, out_path=out_dir / "exp1_planar_dat_gear_filmstrip.png")
     make_grid(panels, cols=2, out_path=out_dir / "exp1_ablation_gear_bowl.png")
     return ablation_results
 
